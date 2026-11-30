@@ -31,7 +31,7 @@ export async function createViewingRequest(
     return {
       success: false,
       message:
-        'Merci de corriger les champs indiqués.',
+        'Por favor, corrija los campos indicados.',
       fieldErrors:
         parsed.error.flatten().fieldErrors,
     };
@@ -63,7 +63,7 @@ export async function createViewingRequest(
     return {
       success: false,
       message:
-        'Impossible de vérifier le logement. Réessayez.',
+        'No se puede comprobar el alojamiento. Inténtelo de nuevo.',
     };
   }
 
@@ -74,7 +74,7 @@ export async function createViewingRequest(
     return {
       success: false,
       message:
-        'Ce logement n’est plus disponible.',
+        'Esta vivienda ya no está disponible.',
     };
   }
 
@@ -106,7 +106,7 @@ export async function createViewingRequest(
     return {
       success: false,
       message:
-        'Impossible d’enregistrer vos informations. Réessayez.',
+        'No se puede guardar su información. Inténtelo de nuevo.',
     };
   }
 
@@ -163,7 +163,7 @@ export async function createViewingRequest(
     return {
       success: false,
       message:
-        'Une erreur est survenue lors de l’enregistrement de votre demande. Réessayez.',
+        'Se ha producido un error al grabar su solicitud. Inténtelo de nuevo.',
     };
   }
 
@@ -219,31 +219,31 @@ export async function createViewingRequest(
    */
   const emailResult =
     await sendAdminAlert(
-      `Nouvelle demande de visite — ${reference}`,
+      `Nueva solicitud de visita — ${reference}`,
       {
-        Référence:
+        Referencia:
           reference,
 
         ...getPropertyEmailDetails(
           property,
           await getAmenityLabels(property.id)
         ),
-        'Frais de visite': formatPrice(viewingFee),
-        'Lien de paiement': siteSettings.payment_link,
+        'Gastos de visita': formatPrice(viewingFee),
+        'Enlace de pago': siteSettings.payment_link,
 
-        Client:
+        Cliente:
           `${parsed.data.firstName} ${parsed.data.lastName}`,
 
-        Email:
+        'Correo electrónico':
           parsed.data.email,
 
-        Téléphone:
+        Teléfono:
           parsed.data.phone,
 
-        Date:
+        Fecha:
           parsed.data.requestedDate,
 
-        Créneau:
+        Horario:
           parsed.data.requestedTimeSlot,
       }
     );
@@ -285,7 +285,7 @@ export async function createViewingRequest(
     success: true,
 
     message:
-      'Votre demande de visite a bien été confirmée.',
+      'Su solicitud de visita ha sido confirmada.',
 
     data: {
       reference,

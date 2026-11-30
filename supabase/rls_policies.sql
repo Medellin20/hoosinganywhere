@@ -1,5 +1,5 @@
 -- =============================================================================
--- HOOSING ANYWHERE — ROW LEVEL SECURITY (RLS)
+-- ImmoSpain — ROW LEVEL SECURITY (RLS)
 -- À exécuter après schema.sql
 --
 -- Principe général :

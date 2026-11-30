@@ -1,29 +1,29 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/shared/legal-page';
 
-export const metadata: Metadata = { title: 'Conditions générales' };
+export const metadata: Metadata = { title: 'Condiciones generales' };
 
 export default function ConditionsGeneralesPage() {
   return (
-    <LegalPage title="Conditions générales d’utilisation" updatedAt="21 août 2026">
-      <h2>Objet</h2>
+    <LegalPage title="Condiciones generales de utilización" updatedAt="21 août 2026">
+      <h2>Objeto</h2>
       <p>
-        Ces conditions générales régissent l’utilisation du site Hoosing Anywhere et les services de mise en relation pour la location d’appartements en Espagne.
+        Estas condiciones generales regulan el uso del sitio web de ImmoSpain y sus servicios de intermediación para el alquiler de apartamentos en España.
       </p>
 
-      <h2>Demandes de visite</h2>
+      <h2>Solicitudes de visita</h2>
       <p>
-        L’envoi d’une demande de visite sur le site est gratuit. Le créneau souhaité reste soumis à la confirmation de Hoosing Anywhere, qui contacte le client pour organiser le rendez-vous.
+        El envío de una solicitud de visita al sitio web es gratuito. El plazo deseado sigue sujeto a la confirmación de ImmoSpain, que contacta con el cliente para organizar la cita.
       </p>
 
-      <h2>Demandes de réservation</h2>
+      <h2>Solicitudes de reserva</h2>
       <p>
-        L’envoi d’une demande de réservation ne vaut pas acceptation définitive et ne nécessite aucun paiement sur le site. Hoosing Anywhere examine le dossier, communique sa décision et organise les étapes suivantes directement avec le client.
+        El envío de una solicitud de reserva no es una aceptación definitiva y no requiere ningún pago en el sitio. ImmoSpain examina el expediente, comunica su decisión y organiza los siguientes pasos directamente con el cliente.
       </p>
 
-      <h2>Responsabilité</h2>
+      <h2>Responsabilidad</h2>
       <p>
-        Hoosing Anywhere met en relation les locataires avec les propriétaires ou les gestionnaires. Le contrat de location définitif est conclu directement entre le locataire et le bailleur du logement concerné.
+        ImmoSpain relaciona a los inquilinos con los propietarios o administradores. El contrato de alquiler definitivo se celebra directamente entre el inquilino y el arrendador de la vivienda en cuestión.
       </p>
 
     </LegalPage>

@@ -1,4 +1,6 @@
-import { frenchLabel } from './french-display';
+import { spanishLabel } from './spanish-display';
+import { PROPERTY_TYPES } from './constants';
+import { formatPrice } from './format';
 import type { Property } from '@/types/database';
 import type { PropertyInput } from '@/lib/validations/property';
 
@@ -24,92 +26,45 @@ type DescriptionSource = Pick<
   | 'availableFrom'
 >;
 
-const PROPERTY_TYPES: Record<DescriptionSource['propertyType'], { label: string; article: string }> = {
-  appartement: { label: 'appartement', article: 'cet' },
-  studio: { label: 'studio', article: 'ce' },
-  maison: { label: 'maison', article: 'cette' },
-  chambre: { label: 'chambre', article: 'cette' },
-  loft: { label: 'loft', article: 'ce' },
-  duplex: { label: 'duplex', article: 'ce' },
-};
+const listFormat = new Intl.ListFormat('es-ES');
+const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' });
 
-function formatEuro(value: number) {
-  return new Intl.NumberFormat('fr-FR', {
-    style: 'currency',
-    currency: 'EUR',
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-function formatDate(value: string) {
-  const [year, month, day] = value.split('-').map(Number);
-  if (!year || !month || !day) return null;
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(year, month - 1, day)));
-}
-
-function joinFrench(values: string[]) {
-  if (values.length < 2) return values[0] ?? '';
-  if (values.length === 2) return `${values[0]} et ${values[1]}`;
-  return `${values.slice(0, -1).join(', ')} et ${values.at(-1)}`;
-}
-
-function formatFloor(floor: number | undefined) {
-  if (floor === undefined) return null;
-  if (floor === 0) return 'au rez-de-chaussée';
-  return `au ${floor === 1 ? '1er' : `${floor}e`} étage`;
-}
-
-/** Génère une description factuelle à partir des données administratives du bien. */
+/** Genera una descripción a partir de las características de la vivienda. */
 export function generatePropertyDescription(source: DescriptionSource, amenityLabels: string[] = []) {
-  const type = PROPERTY_TYPES[source.propertyType];
+  const type = PROPERTY_TYPES.find(({ value }) => value === source.propertyType)?.label ?? 'Vivienda';
   const location = source.neighborhood?.trim()
-    ? `dans le quartier de ${source.neighborhood.trim()}, à ${source.city}`
-    : `à ${source.city}`;
-  const interior = frenchLabel(source.interiorType.trim()).toLocaleLowerCase('fr-FR');
-  const feminine = type.article === 'cette';
-  const furnishing = feminine ? interior.replace(/meublé$/, 'meublée') : interior;
-  const firstSentence = `Découvrez ${type.article} ${type.label} ${furnishing} de ${source.surfaceM2} m², ${feminine ? 'située' : 'situé'} ${location}.`;
+    ? `en el barrio de ${source.neighborhood.trim()}, en ${source.city}`
+    : `en ${source.city}`;
+  const interior = spanishLabel(source.interiorType.trim());
+  const floor = source.floor === undefined
+    ? ''
+    : source.floor === 0 ? 'Está en la planta baja.' : `Está en la planta ${source.floor}.`;
 
-  const rooms = [
-    `${source.bedrooms} chambre${source.bedrooms > 1 ? 's' : ''}`,
-    `${source.bathrooms} salle${source.bathrooms > 1 ? 's' : ''} de bain`,
-    formatFloor(source.floor),
-  ].filter((value): value is string => Boolean(value));
-  const detailsSentence = `Ce logement comprend ${joinFrench(rooms)}.`;
-
+  const rooms = listFormat.format([
+    `${source.bedrooms} dormitorio${source.bedrooms === 1 ? '' : 's'}`,
+    `${source.bathrooms} baño${source.bathrooms === 1 ? '' : 's'}`,
+  ]);
   const features = [
-    source.hasElevator && 'un ascenseur',
-    source.hasBalcony && 'un balcon',
-    source.hasTerrace && 'une terrasse',
-    source.hasParking && 'un parking',
-    source.hasGarage && 'un garage',
-    source.hasGarden && 'un jardin',
-    ...amenityLabels.map((label) => label.trim()).filter(Boolean),
+    source.hasElevator && 'ascensor',
+    source.hasBalcony && 'balcón',
+    source.hasTerrace && 'terraza',
+    source.hasParking && 'aparcamiento',
+    source.hasGarage && 'garaje',
+    source.hasGarden && 'jardín',
+    ...amenityLabels.map((label) => spanishLabel(label.trim()).toLocaleLowerCase('es-ES')),
   ].filter((value): value is string => Boolean(value));
-  const featureSentence = features.length > 0 ? `Le logement bénéficie également des équipements suivants : ${joinFrench(features)}.` : '';
 
-  const availabilityDate = source.availableFrom ? formatDate(source.availableFrom) : null;
-  const availabilitySentence = availabilityDate ? `Le logement est disponible à partir du ${availabilityDate}.` : '';
-  const chargesSentence = source.serviceCharges > 0
-    ? `Des charges mensuelles de ${formatEuro(source.serviceCharges)} s’ajoutent au loyer.`
-    : '';
-  const depositSentence = source.depositAmount > 0
-    ? `Le dépôt de garantie est de ${formatEuro(source.depositAmount)}.`
-    : '';
+  const availability = source.availableFrom ? new Date(`${source.availableFrom}T00:00:00Z`) : null;
 
   return [
-    firstSentence,
-    detailsSentence,
-    featureSentence,
-    availabilitySentence,
-    `Le loyer mensuel est de ${formatEuro(source.monthlyPrice)}.`,
-    chargesSentence,
-    depositSentence,
+    `${type} de ${source.surfaceM2} m² ${location}. Cuenta con ${rooms}.`,
+    floor,
+    interior && `Mobiliario: ${interior.toLocaleLowerCase('es-ES')}.`,
+    features.length > 0 && `Dispone de ${listFormat.format([...new Set(features)])}.`,
+    availability && !Number.isNaN(availability.getTime()) && `Disponible a partir del ${dateFormat.format(availability)}.`,
+    `El alquiler mensual es de ${formatPrice(source.monthlyPrice)}.`,
+    source.serviceCharges > 0 && `Los gastos mensuales ascienden a ${formatPrice(source.serviceCharges)}.`,
+    source.depositAmount > 0 && `El depósito de garantía es de ${formatPrice(source.depositAmount)}.`,
   ].filter(Boolean).join(' ');
 }
 

@@ -4,45 +4,45 @@ import { FadeIn } from '@/components/ui/fade-in';
 import { SectionHeading } from '@/components/ui/section-heading';
 
 export const metadata: Metadata = {
-  title: 'Comment ça marche',
-  description: 'Découvrez comment trouver, visiter et réserver votre appartement en Espagne avec Hoosing Anywhere.',
+  title: 'Cómo funciona',
+  description: 'Descubra cómo encontrar, visitar y reservar su apartamento en España con ImmoSpain.',
 };
 
 const STEPS = [
   {
     icon: Search,
-    title: 'Recherchez un logement',
+    title: 'Busca una vivienda',
     description:
-      'Filtrez notre catalogue par ville, budget, nombre de chambres et type de logement pour trouver les annonces qui vous correspondent.',
+      'Filtra nuestro catálogo por ciudad, presupuesto, número de habitaciones y tipo de alojamiento para encontrar los anuncios que le correspondan.',
   },
   {
     icon: Building2,
-    title: 'Choisissez un appartement',
+    title: 'Elija un apartamento',
     description:
-      'Consultez les photos, la description détaillée, les équipements et la localisation approximative de chaque logement.',
+      'Consulte las fotos, la descripción detallada, las instalaciones y la localización aproximada de cada alojamiento.',
   },
   {
     icon: CalendarClock,
-    title: 'Réservez une visite',
+    title: 'Reserva una visita',
     description:
-      'Sélectionnez une date et un créneau horaire, renseignez vos coordonnées, puis envoyez votre demande.',
+      'Seleccione una fecha y un intervalo horario, informe sus datos y envíe su solicitud.',
   },
   {
     icon: PenTool,
-    title: 'Effectuez les formalités',
+    title: 'Realizar los trámites',
     description:
-      'Complétez votre dossier avec votre profession, vos revenus, la durée de location souhaitée et le nombre d’occupants.',
+      'Complete su expediente con su profesión, sus ingresos, el tiempo de alquiler deseado y el número de ocupantes.',
   },
   {
     icon: FileCheck2,
-    title: 'Réservez le logement',
+    title: 'Reserva la vivienda',
     description:
-      'Une fois votre dossier examiné et accepté par notre équipe, votre demande de réservation est validée.',
+      'Una vez que su expediente ha sido examinado y aceptado por nuestro equipo, su solicitud de reserva se valida.',
   },
   {
     icon: KeyRound,
-    title: 'Emménagez',
-    description: 'Après la validation de votre dossier, l’agence organise les formalités et la remise des clés.',
+    title: 'Mudaos.',
+    description: 'Después de la validación de su expediente, la agencia organiza las formalidades y la entrega de las llaves.',
   },
 ];
 
@@ -51,9 +51,9 @@ export default function CommentCaMarchePage() {
     <div className="container-app py-14 sm:py-20">
       <FadeIn>
         <SectionHeading
-          eyebrow="Notre processus"
-          title="Comment ça marche"
-          description="De la première recherche à la remise des clés, voici comment se déroule votre parcours avec Hoosing Anywhere."
+          eyebrow="Nuestro proceso"
+          title="Cómo funciona"
+          description="Desde la primera búsqueda hasta la entrega de las llaves, aquí es cómo se desarrolla su recorrido con ImmoSpain."
         />
       </FadeIn>
 
@@ -68,7 +68,7 @@ export default function CommentCaMarchePage() {
                 {i < STEPS.length - 1 && <div className="mt-2 w-px flex-1 bg-ink-100" />}
               </div>
               <div className="pb-8">
-                <span className="text-eyebrow text-canal-600">Étape {i + 1}</span>
+                <span className="text-eyebrow text-canal-600">Paso {i + 1}</span>
                 <h2 className="mt-1 text-lg font-bold text-ink-900 sm:text-xl">{step.title}</h2>
                 <p className="mt-2 max-w-2xl leading-relaxed text-ink-500">{step.description}</p>
               </div>

@@ -12,7 +12,7 @@ import { formatDate, formatDateTime } from '@/lib/utils/format';
 import { RESERVATION_STATUS_LABELS } from '@/lib/utils/constants';
 import type { ReservationStatus } from '@/types/database';
 
-export const metadata: Metadata = { title: 'Réservations' };
+export const metadata: Metadata = { title: 'Reservas' };
 export const dynamic = 'force-dynamic';
 
 const STATUS_OPTIONS = Object.entries(RESERVATION_STATUS_LABELS).map(([value, label]) => ({
@@ -32,21 +32,21 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-900">Réservations</h1>
+          <h1 className="text-2xl font-extrabold text-ink-900">Reservas</h1>
           <p className="mt-1 text-sm text-ink-500">
-            {reservations.length} réservation(s){searchParams.scope === 'pending' ? ' en attente' : ''}.
+            {reservations.length} reservas{searchParams.scope === 'pending' ? ' pendientes' : ''}.
           </p>
         </div>
         <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:items-center">
           <a href="/api/admin/export/reservations" download className="w-full sm:w-auto">
             <Button variant="outline" size="sm" className="w-full sm:w-auto">
               <Download className="h-3.5 w-3.5" />
-              Export CSV
+              Exportar CSV
             </Button>
           </a>
           <form action="/admin/reservations" method="get" className="w-full sm:w-auto">
             <AutoSubmitSelect name="status" defaultValue={searchParams.status} className="sm:w-56">
-              <option value="">{searchParams.scope === 'pending' ? 'Toutes les réservations en attente' : 'Tous les statuts'}</option>
+              <option value="">{searchParams.scope === 'pending' ? 'Todas las reservas pendientes' : 'Todos los estados'}</option>
               {(searchParams.scope === 'pending' ? PENDING_STATUS_OPTIONS : STATUS_OPTIONS).map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
@@ -55,7 +55,7 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
           </form>
           {(searchParams.status || searchParams.scope === 'pending') && (
             <Link href="/admin/reservations" className="inline-flex h-9 items-center justify-center rounded-xl px-3 text-sm font-medium text-canal-700 hover:bg-canal-50 hover:text-canal-900">
-              Réinitialiser
+              Reiniciar
             </Link>
           )}
         </div>
@@ -63,10 +63,10 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
 
       {error ? (
         <div role="alert" className="rounded-2xl border border-brick-200 bg-brick-50 p-5 text-sm text-brick-700">
-          Impossible de charger les réservations : {error}
+          No se pueden cargar las reservas: {error}
         </div>
       ) : reservations.length === 0 ? (
-        <EmptyState title="Aucune réservation" />
+        <EmptyState title="Ninguna reserva" />
       ) : (
         <div className="space-y-3">
           {reservations.map((reservation: any) => (
@@ -83,11 +83,11 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
               </div>
 
               <div className="mt-3 grid grid-cols-1 gap-2 text-sm text-ink-600 sm:grid-cols-2 lg:grid-cols-4">
-                <p><span className="text-ink-400">Client : </span>{reservation.clients?.first_name} {reservation.clients?.last_name}</p>
-                <p className="break-all"><span className="text-ink-400">E-mail : </span>{reservation.clients?.email}</p>
-                <p><span className="text-ink-400">Entrée : </span>{formatDate(reservation.desired_move_in_date)}</p>
-                <p><span className="text-ink-400">Durée : </span>{reservation.duration_months} mois · {reservation.occupants_count} occupant(s)</p>
-                <p><span className="text-ink-400">Animaux de compagnie : </span>{reservation.has_pets ? 'Oui' : 'Non'}</p>
+                <p><span className="text-ink-400">Cliente: </span>{reservation.clients?.first_name} {reservation.clients?.last_name}</p>
+                <p className="break-all"><span className="text-ink-400">E-mail: </span>{reservation.clients?.email}</p>
+                <p><span className="text-ink-400">Entrada: </span>{formatDate(reservation.desired_move_in_date)}</p>
+                <p><span className="text-ink-400">Duración: </span>{reservation.duration_months} meses · {reservation.occupants_count} ocupantes</p>
+                <p><span className="text-ink-400">Animales de compañía: </span>{reservation.has_pets ? 'Sí' : 'No'}</p>
               </div>
 
               {reservation.message && (
@@ -98,13 +98,13 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 text-sm font-semibold text-ink-700">
                   <span className="flex items-center gap-2">
                     <History className="h-4 w-4 text-canal-600" />
-                    Historique de la réservation
+                    Antecedentes de la reserva
                   </span>
                   <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
                 </summary>
                 <div className="border-t border-ink-100 px-3 py-2">
                   {(statusHistory[reservation.id] ?? []).length === 0 ? (
-                    <p className="py-2 text-xs text-ink-400">Aucun changement enregistré.</p>
+                    <p className="py-2 text-xs text-ink-400">Sin cambios registrados.</p>
                   ) : (
                     <ol className="space-y-2 py-1">
                       {(statusHistory[reservation.id] ?? []).map((entry) => (
@@ -112,7 +112,7 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
                           <span className="text-ink-600">
                             {entry.from_status ? `${RESERVATION_STATUS_LABELS[entry.from_status] ?? entry.from_status} → ` : ''}
                             <strong>{RESERVATION_STATUS_LABELS[entry.to_status] ?? entry.to_status}</strong>
-                            <span className="ml-1 text-ink-400">par {entry.changed_by}</span>
+                            <span className="ml-1 text-ink-400">por {entry.changed_by}</span>
                           </span>
                           <time className="text-ink-400">{formatDateTime(entry.created_at)}</time>
                         </li>
@@ -123,7 +123,7 @@ export default async function AdminReservationsPage({ searchParams }: { searchPa
               </details>
 
               <div className="mt-3 flex flex-col gap-3 border-t border-ink-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-xs text-ink-400">Reçue le {formatDateTime(reservation.created_at)}</span>
+                <span className="text-xs text-ink-400">Recibido el {formatDateTime(reservation.created_at)}</span>
                 <StatusSelect
                   value={reservation.status as ReservationStatus}
                   options={STATUS_OPTIONS}

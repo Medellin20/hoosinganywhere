@@ -1,4 +1,4 @@
-import { frenchLabel } from '@/lib/utils/french-display';
+import { spanishLabel } from '@/lib/utils/spanish-display';
 import 'server-only';
 
 import nodemailer from 'nodemailer';
@@ -128,7 +128,7 @@ export async function sendAdminAlert(
     )
     .join('\n');
 
-  const receivedAt = new Intl.DateTimeFormat('fr-FR', {
+  const receivedAt = new Intl.DateTimeFormat('es-ES', {
     dateStyle: 'full',
     timeStyle: 'short',
     timeZone: 'Europe/Madrid',
@@ -212,7 +212,7 @@ export async function sendAdminAlert(
 
     const info = await transporter.sendMail({
       from: {
-        name: 'Hoosing Anywhere',
+        name: 'ImmoSpain',
         address: user,
       },
 
@@ -225,7 +225,7 @@ export async function sendAdminAlert(
       html: `
         <!DOCTYPE html>
 
-        <html lang="fr">
+        <html lang="es">
           <head>
             <meta charset="UTF-8" />
 
@@ -241,27 +241,27 @@ export async function sendAdminAlert(
 
           <body style="margin:0;padding:0;background:#FFF8F4;font-family:Arial,Helvetica,sans-serif;color:#2D1D17;">
             <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
-              Nouvelle demande reçue sur Hoosing Anywhere.
+              Nueva solicitud recibida en ImmoSpain.
             </div>
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="padding:32px 12px;background:#FFF8F4;">
               <tr><td align="center">
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(23,43,54,.10);">
                   <tr><td style="padding:24px 28px;background:#AD3008;">
-                    <p style="margin:0 0 6px;color:#FFE3D5;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">Hoosing Anywhere · Administration</p>
+                    <p style="margin:0 0 6px;color:#FFE3D5;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">ImmoSpain · Administración</p>
                     <h1 style="margin:0;color:#ffffff;font-size:23px;line-height:1.3;">${escapeHtml(subject)}</h1>
                   </td></tr>
                   <tr><td style="padding:28px;">
-                    <p style="margin:0 0 5px;color:#2D1D17;font-size:16px;font-weight:700;">Une nouvelle demande a été reçue.</p>
-                    <p style="margin:0 0 22px;color:#64748b;font-size:13px;line-height:1.5;">Reçue le ${escapeHtml(receivedAt)} · Informations envoyées depuis le site.</p>
+                    <p style="margin:0 0 5px;color:#2D1D17;font-size:16px;font-weight:700;">Se ha recibido una nueva solicitud.</p>
+                    <p style="margin:0 0 22px;color:#64748b;font-size:13px;line-height:1.5;">Recibido el ${escapeHtml(receivedAt)} · Información enviada desde el sitio.</p>
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #e8edf1;border-radius:10px;border-spacing:0;overflow:hidden;">
                       ${rows}
                     </table>
                     <div style="margin-top:24px;padding:14px 16px;border-left:4px solid #FF430B;background:#FFF2EB;color:#5A4035;font-size:13px;line-height:1.55;">
-                      Ouvrez l’administration pour suivre cette demande.
+                      Abra la administración para seguir esta solicitud.
                     </div>
                   </td></tr>
                   <tr><td style="padding:18px 28px;border-top:1px solid #e8edf1;background:#f8fafc;color:#80909b;font-size:12px;line-height:1.5;">
-                    Cet e-mail est envoyé automatiquement par Hoosing Anywhere. Merci de ne pas y répondre.
+                    Este correo electrónico es enviado automáticamente por ImmoSpain. Gracias por no responder.
                   </td></tr>
                 </table>
               </td></tr>
@@ -302,9 +302,9 @@ export async function sendAdminAlert(
 
 function emailValue(label: string, value: unknown): string {
   const text = String(value);
-  if (['Contrat de travail', 'Contrat', 'Intérieur', 'État d’entretien', 'Construction', 'Meublé', 'Type'].includes(label)) {
-    return frenchLabel(text);
+  if (['Contrato de trabajo', 'Contrato', 'Interior', 'Estado de mantenimiento', 'Construcción', 'Tipo'].includes(label)) {
+    return spanishLabel(text);
   }
-  if (label === 'Équipements') return text.split(', ').map(frenchLabel).join(', ');
+  if (label === 'Equipamiento') return text.split(', ').map(spanishLabel).join(', ');
   return text;
 }

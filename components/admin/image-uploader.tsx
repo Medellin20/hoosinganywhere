@@ -44,7 +44,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
         toast.error(result.message);
       }
     } catch {
-      toast.error('Envoi interrompu. Les photos déjà ajoutées sont conservées.');
+      toast.error('Envío interrumpido. Las fotos ya añadidas se conservan.');
     } finally {
       setIsUploading(false);
       setPendingCount(0);
@@ -73,7 +73,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
         }
       } catch {
         setImages(previousImages);
-        toast.error('Connexion impossible. La photo n’a pas été supprimée.');
+        toast.error('Conexión imposible. La foto no ha sido eliminada.');
       }
     });
   }
@@ -91,7 +91,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
         }
       } catch {
         setImages(previousImages);
-        toast.error('Connexion impossible. L’image principale n’a pas été modifiée.');
+        toast.error('Conexión imposible. No se ha modificado la imagen principal de la imagen.');
       }
     });
   }
@@ -113,7 +113,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
         }
       } catch {
         setImages(previousImages);
-        toast.error('Connexion impossible. L’ordre des photos n’a pas été modifié.');
+        toast.error('Conexión imposible. El orden de las fotos de la cámara no ha sido modificado.');
       }
     });
   }
@@ -136,16 +136,16 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
           <>
             <Loader2 className="h-6 w-6 animate-spin text-ink-500" />
             <p className="text-sm font-medium text-ink-600">
-              Téléversement de {pendingCount} image{pendingCount > 1 ? 's' : ''}...
+              Televersación de {pendingCount} imagen{pendingCount > 1 ? 's' : ''}...
             </p>
           </>
         ) : (
           <>
             <UploadCloud className="h-6 w-6 text-ink-400" />
             <p className="text-sm font-medium text-ink-600">
-              Cliquez pour sélectionner des photos, ou glissez-déposez ici
+              Haga clic para seleccionar fotos, o arrastre-deposite aquí
             </p>
-            <p className="text-xs text-ink-400">JPG, PNG, WebP ou AVIF — 10 Mo max. par image</p>
+            <p className="text-xs text-ink-400">JPG, PNG, WebP o AVIF. Máximo 10 MB por imagen.</p>
           </>
         )}
       </label>
@@ -175,7 +175,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
               {image.is_primary && (
                 <span className="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full bg-canal-600 px-2 py-0.5 text-[10px] font-bold text-white">
                   <Star className="h-2.5 w-2.5 fill-white" />
-                  Principale
+                  Principal
                 </span>
               )}
 
@@ -185,7 +185,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
                     type="button"
                     onClick={() => handleSetPrimary(image.id)}
                     disabled={isUploading || isPending}
-                    title="Définir comme image principale"
+                    title="Definir como imagen principal"
                     className="rounded-full bg-white/90 p-1.5 text-ink-700 hover:bg-white"
                   >
                     <Star className="h-3.5 w-3.5" />
@@ -195,7 +195,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
                   type="button"
                   onClick={() => move(index, -1)}
                   disabled={isUploading || isPending || index === 0}
-                  title="Déplacer vers la gauche"
+                  title="Mover a la izquierda"
                   className="rounded-full bg-white/90 p-1.5 text-ink-700 hover:bg-white disabled:opacity-40"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
@@ -204,7 +204,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
                   type="button"
                   onClick={() => move(index, 1)}
                   disabled={isUploading || isPending || index === images.length - 1}
-                  title="Déplacer vers la droite"
+                  title="Mover a la derecha"
                   className="rounded-full bg-white/90 p-1.5 text-ink-700 hover:bg-white disabled:opacity-40"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -213,7 +213,7 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
                   type="button"
                   onClick={() => setImageToDelete(image)}
                   disabled={isUploading || isPending}
-                  title="Supprimer"
+                  title="Eliminar"
                   className="rounded-full bg-white/90 p-1.5 text-brick-500 hover:bg-white"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -227,18 +227,18 @@ export function ImageUploader({ propertyId, initialImages }: { propertyId: strin
       <Modal
         open={imageToDelete !== null}
         onClose={() => setImageToDelete(null)}
-        title="Supprimer cette photo ?"
+        title="¿Eliminar esta foto?"
       >
         <p className="text-sm text-ink-500">
-          La photo sera retirée du logement et supprimée définitivement du stockage.
+          La foto será retirada del alojamiento y eliminada definitivamente del almacenamiento.
         </p>
         <div className="mt-6 flex gap-2.5">
           <Button variant="outline" className="flex-1" onClick={() => setImageToDelete(null)}>
-            Annuler
+            Cancelar
           </Button>
           <Button variant="destructive" className="flex-1" onClick={handleDelete}>
             <Trash2 className="h-4 w-4" />
-            Supprimer
+            Eliminar
           </Button>
         </div>
       </Modal>

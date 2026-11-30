@@ -1,5 +1,5 @@
 -- =============================================================================
--- HOOSING ANYWHERE — SCHÉMA DE BASE DE DONNÉES
+-- ImmoSpain — SCHÉMA DE BASE DE DONNÉES
 -- À exécuter dans Supabase SQL Editor (Project > SQL Editor > New query)
 -- Ordre d'exécution : schema.sql -> rls_policies.sql -> seed.sql
 -- =============================================================================

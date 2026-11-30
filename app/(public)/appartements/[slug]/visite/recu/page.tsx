@@ -1,5 +1,5 @@
 import { BrandLogo } from '@/components/shared/brand-logo';
-import { frenchLabel } from '@/lib/utils/french-display';
+import { spanishLabel } from '@/lib/utils/spanish-display';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ import { getSiteSettings } from '@/lib/data/site-settings';
 import { PrintPdfButton } from '@/components/shared/print-pdf-button';
 import { formatDate, formatPrice } from '@/lib/utils/format';
 
-export const metadata: Metadata = { title: 'Justificatif de paiement de la visite' };
+export const metadata: Metadata = { title: 'Justificativo de pago de la visita' };
 
 export default async function ViewingReceiptPage({
   params,
@@ -39,7 +39,7 @@ export default async function ViewingReceiptPage({
     <main className="receipt-page container-app py-8 sm:py-12">
       <div className="receipt-actions no-print mx-auto mb-5 flex max-w-4xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <Link href={`/appartements/${params.slug}/visite/confirmation?ref=${encodeURIComponent(viewing.reference)}`} className="inline-flex items-center gap-2 text-sm font-semibold text-ink-600 hover:text-ink-900">
-          <ArrowLeft className="h-4 w-4" /> Retour à la confirmation
+          <ArrowLeft className="h-4 w-4" /> Volver a la confirmación
         </Link>
         <PrintPdfButton />
       </div>
@@ -49,7 +49,7 @@ export default async function ViewingReceiptPage({
           <div className="flex items-center gap-3">
             <div>
               <BrandLogo className="w-48" />
-              <p className="mt-2 text-xs font-semibold text-ink-500">Location immobilière en Espagne</p>
+              <p className="mt-2 text-xs font-semibold text-ink-500">Alquiler inmobiliario en España</p>
             </div>
           </div>
           <div className="border-l-2 border-canal-800 pl-4 text-sm leading-6 text-ink-600 sm:text-right">
@@ -60,60 +60,60 @@ export default async function ViewingReceiptPage({
         </header>
 
         <div className="border-b border-canal-800 py-6 text-center sm:py-7">
-          <h1 className="text-3xl font-black tracking-wide text-canal-900 sm:text-4xl">JUSTIFICATIF DE PAIEMENT</h1>
-          <p className="mt-2 text-sm font-semibold uppercase tracking-[0.22em] text-canal-800">Détails de la demande et du paiement</p>
-          <p className="mx-auto mt-3 max-w-xl rounded-md bg-sky-100 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-canal-900 sm:text-sm">Frais de visite · statut du paiement {paymentConfirmed ? 'ontvangen' : 'en attente'}</p>
+          <h1 className="text-3xl font-black tracking-wide text-canal-900 sm:text-4xl">JUSTIFICANTE DE PAGO</h1>
+          <p className="mt-2 text-sm font-semibold uppercase tracking-[0.22em] text-canal-800">Detalles de la solicitud y del pago</p>
+          <p className="mx-auto mt-3 max-w-xl rounded-md bg-sky-100 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-canal-900 sm:text-sm">Gastos de visita · Pago {paymentConfirmed ? 'confirmado' : 'pendiente'}</p>
         </div>
 
         <section className="receipt-grid mt-5 grid max-w-xl grid-cols-1 gap-0 overflow-hidden border border-canal-100">
-          <ReceiptRow label="Référence" value={viewing.reference} />
-          <ReceiptRow label="Date de la demande" value={formatDate(receiptDate)} />
-          <ReceiptRow label="Statut du paiement" value={paymentConfirmed ? 'Paiement confirmé' : 'En attente de paiement'} />
-          <ReceiptRow label="Date du paiement" value={viewing.paid_at ? formatDate(viewing.paid_at) : 'En attente de confirmation'} />
+          <ReceiptRow label="Referencia" value={viewing.reference} />
+          <ReceiptRow label="Fecha de solicitud" value={formatDate(receiptDate)} />
+          <ReceiptRow label="Estado del pago" value={paymentConfirmed ? 'Pago confirmado' : 'A la espera de pago'} />
+          <ReceiptRow label="Fecha de pago" value={viewing.paid_at ? formatDate(viewing.paid_at) : 'Pendiente de confirmación'} />
         </section>
 
-        <ReceiptSection title="COORDONNÉES DU CLIENT">
-          <ReceiptRow label="Nom" value={`${client?.first_name ?? ''} ${client?.last_name ?? ''}`.trim() || '—'} />
-          <ReceiptRow label="Adresse e-mail" value={client?.email ?? '—'} />
-          <ReceiptRow label="Téléphone" value={(viewing as any).clients?.phone ?? '—'} />
+        <ReceiptSection title="DATOS DEL CLIENTE">
+          <ReceiptRow label="Nombre" value={`${client?.first_name ?? ''} ${client?.last_name ?? ''}`.trim() || '—'} />
+          <ReceiptRow label="Correo electrónico" value={client?.email ?? '—'} />
+          <ReceiptRow label="Teléfono" value={(viewing as any).clients?.phone ?? '—'} />
         </ReceiptSection>
 
-        <ReceiptSection title="INFORMATIONS SUR LE LOGEMENT">
-          <ReceiptRow label="Logement" value={property?.title ?? '—'} />
-          <ReceiptRow label="Adresse" value={propertyAddress || property?.city || '—'} />
-          <ReceiptRow label="Visite prévue" value={`${formatDate(viewing.requested_date)} · ${viewing.requested_time_slot}`} />
+        <ReceiptSection title="DATOS DE LA VIVIENDA">
+          <ReceiptRow label="Vivienda" value={property?.title ?? '—'} />
+          <ReceiptRow label="Dirección" value={propertyAddress || property?.city || '—'} />
+          <ReceiptRow label="Visita prevista" value={`${formatDate(viewing.requested_date)} · ${viewing.requested_time_slot}`} />
         </ReceiptSection>
 
-        <ReceiptSection title="DÉTAILS DU PAIEMENT">
-          <ReceiptRow label="Description" value={`Frais de visite · ${viewing.reference}`} />
-          <ReceiptRow label="Montant" value={formatPrice(viewing.fee_amount)} strong />
-          <ReceiptRow label="Mode de paiement" value="Virement bancaire ou page de paiement" />
-          <ReceiptRow label="Bénéficiaire" value={bank?.beneficiary_name || 'À configurer'} />
-          <ReceiptRow label="IBAN" value={bank?.iban || 'À configurer'} mono />
+        <ReceiptSection title="DATOS DEL PAGO">
+          <ReceiptRow label="Descripción" value={`Gastos de visita · ${viewing.reference}`} />
+          <ReceiptRow label="Importe" value={formatPrice(viewing.fee_amount)} strong />
+          <ReceiptRow label="Forma de pago" value="Transferencia bancaria o pago en línea" />
+          <ReceiptRow label="Beneficiario" value={bank?.beneficiary_name || 'Pendiente de configurar'} />
+          <ReceiptRow label="IBAN" value={bank?.iban || 'Pendiente de configurar'} mono />
           {bank?.bic && <ReceiptRow label="BIC / SWIFT" value={bank.bic} mono />}
-          {bank?.bank_name && <ReceiptRow label="Bank" value={bank.bank_name} />}
+          {bank?.bank_name && <ReceiptRow label="Banco" value={bank.bank_name} />}
         </ReceiptSection>
 
         <p className="mt-5 border-l-4 border-canal-700 bg-canal-50 p-4 text-sm leading-6 text-ink-700">
           {paymentConfirmed
-            ? 'Ce document confirme l’enregistrement de votre demande de visite et le paiement associé à votre dossier.'
-            : 'Ce document confirme l’enregistrement de votre demande de visite. Le paiement est en attente de validation. Conservez ce document et indiquez votre référence si vous effectuez un virement.'}
-          {' '}Les frais de visite sont remboursables.
-          {bankIsDemo && <span className="mt-2 block font-semibold text-red-700">Les coordonnées bancaires sont en attente de configuration. Vérifiez les informations de paiement auprès de l’équipe avant tout virement.</span>}
-          {bank?.payment_instructions && <span className="mt-2 block">{frenchLabel(bank.payment_instructions)}</span>}
+            ? 'Este documento confirma el registro de su solicitud de visita y el pago asociado a su expediente.'
+            : 'Este documento confirma el registro de su solicitud de visita. El pago está pendiente de validación. Conserve este documento e indique su referencia si realiza una transferencia.'}
+          {' '}Los gastos de visita son reembolsables.
+          {bankIsDemo && <span className="mt-2 block font-semibold text-red-700">Los datos bancarios están a la espera de la configuración. Compruebe la información de pago del equipo antes de cualquier transferencia.</span>}
+          {bank?.payment_instructions && <span className="mt-2 block">{spanishLabel(bank.payment_instructions)}</span>}
         </p>
 
         <footer className="mt-8 flex flex-col justify-between gap-5 border-t border-ink-200 pt-5 text-sm text-ink-600 sm:flex-row sm:items-end">
           <div>
-            <p>Merci pour votre confiance.</p>
-            <p className="mt-3 font-bold text-canal-900">Hoosing Anywhere</p>
-            <p className="text-xs">Location et vente de biens immobiliers en Espagne</p>
+            <p>Gracias por su confianza.</p>
+            <p className="mt-3 font-bold text-canal-900">ImmoSpain</p>
+            <p className="text-xs">Alquiler y venta de inmuebles en España</p>
           </div>
-          <p className="text-xs text-ink-400">Document créé le {formatDate(new Date())}</p>
+          <p className="text-xs text-ink-400">Documento creado el {formatDate(new Date())}</p>
         </footer>
       </article>
 
-      <p className="no-print mx-auto mt-4 max-w-4xl text-center text-xs text-ink-400">Dans la fenêtre d’impression, sélectionnez « Enregistrer au format PDF » pour télécharger le justificatif.</p>
+      <p className="no-print mx-auto mt-4 max-w-4xl text-center text-xs text-ink-400">En la ventana de impresión, seleccione "Seleccione Guardar en formato PDF " para descargar la prueba.</p>
     </main>
   );
 }

@@ -2,11 +2,11 @@ import { z } from 'zod';
 import { optionalContactPhoneSchema } from './phone';
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, 'Merci d’indiquer votre nom.'),
-  email: z.string().trim().email('Adresse e-mail invalide.'),
+  name: z.string().trim().min(2, 'Por favor, indique su nombre.'),
+  email: z.string().trim().email('Correo electrónico inválido.'),
   phone: optionalContactPhoneSchema,
-  subject: z.string().trim().min(3, 'Merci d’indiquer un sujet.'),
-  message: z.string().trim().min(10, 'Votre message doit contenir au moins 10 caractères.').max(3000, 'Votre message ne peut pas dépasser 3 000 caractères.'),
+  subject: z.string().trim().min(3, 'Por favor, indique un tema.'),
+  message: z.string().trim().min(10, 'Su mensaje debe contener al menos 10 caracteres.').max(3000, 'Su mensaje no puede exceder de 3.000 caracteres.'),
   website: z.string().max(0).optional().or(z.literal('')),
 });
 

@@ -20,12 +20,12 @@ export async function uploadPropertyImages(propertyId: string, formData: FormDat
   const files = formData.getAll('images') as File[];
 
   if (!files || files.length === 0) {
-    return { success: false, message: 'Aucune image sélectionnée.' };
+    return { success: false, message: 'Ninguna imagen seleccionada.' };
   }
 
   const { data: property } = await supabase.from('properties').select('slug').eq('id', propertyId).maybeSingle();
   if (!property) {
-    return { success: false, message: 'Logement introuvable.' };
+    return { success: false, message: 'Vivienda no encontrada.' };
   }
 
   const { count: existingCount } = await supabase
@@ -88,7 +88,7 @@ export async function uploadPropertyImages(propertyId: string, formData: FormDat
   }
 
   if (uploaded.length === 0) {
-    return { success: false, message: 'Aucune image n’a pu être téléversée (format ou taille non supportés).' };
+    return { success: false, message: 'No se pudo subir ninguna imagen. Comprueba el formato y el tamaño de los archivos.' };
   }
 
   await logAdminAction({
@@ -102,7 +102,7 @@ export async function uploadPropertyImages(propertyId: string, formData: FormDat
   revalidatePath(`/appartements/${property.slug}`);
   revalidatePath('/appartements');
 
-  return { success: true, message: `${uploaded.length} image(s) ajoutée(s).`, data: uploaded };
+  return { success: true, message: `${uploaded.length} imágenes añadidas.`, data: uploaded };
 }
 
 export async function deletePropertyImage(imageId: string): Promise<ActionResult> {
@@ -115,12 +115,12 @@ export async function deletePropertyImage(imageId: string): Promise<ActionResult
     .maybeSingle();
 
   if (!image) {
-    return { success: false, message: 'Image introuvable.' };
+    return { success: false, message: 'Imagen desconocida.' };
   }
 
   const { error: deleteError } = await supabase.from('property_images').delete().eq('id', imageId);
   if (deleteError) {
-    return { success: false, message: 'Impossible de supprimer la photo de la base de données.' };
+    return { success: false, message: 'No se pudo borrar la foto de la base de datos.' };
   }
 
   const storagePath = image.storage_path.startsWith('imagekit:') ? null : image.storage_path;
@@ -146,7 +146,7 @@ export async function deletePropertyImage(imageId: string): Promise<ActionResult
         .eq('id', nextImage.id);
 
       if (primaryError) {
-        console.error('Promotion de l’image principale impossible:', primaryError.message);
+        console.error('Promoción de la imagen principal imposible:', primaryError.message);
       }
     }
   }
@@ -156,7 +156,7 @@ export async function deletePropertyImage(imageId: string): Promise<ActionResult
   if (slug) revalidatePath(`/appartements/${slug}`);
   revalidatePath('/appartements');
 
-  return { success: true, message: 'Photo supprimée.' };
+  return { success: true, message: 'Foto eliminada.' };
 }
 
 export async function setPrimaryPropertyImage(propertyId: string, imageId: string): Promise<ActionResult> {
@@ -164,7 +164,7 @@ export async function setPrimaryPropertyImage(propertyId: string, imageId: strin
 
   const { error } = await supabase.from('property_images').update({ is_primary: true }).eq('property_id', propertyId).eq('id', imageId).select('id').single();
   if (error) {
-    return { success: false, message: 'Impossible de définir l’image principale.' };
+    return { success: false, message: 'No se puede definir la imagen principal.' };
   }
 
   const { data: property } = await supabase.from('properties').select('slug').eq('id', propertyId).maybeSingle();
@@ -174,7 +174,7 @@ export async function setPrimaryPropertyImage(propertyId: string, imageId: strin
   revalidatePath('/appartements');
   revalidatePath('/');
 
-  return { success: true, message: 'Image principale mise à jour.' };
+  return { success: true, message: 'Imagen principal actualizada.' };
 }
 
 export async function reorderPropertyImages(propertyId: string, orderedImageIds: string[]): Promise<ActionResult> {
@@ -188,7 +188,7 @@ export async function reorderPropertyImages(propertyId: string, orderedImageIds:
 
   revalidatePath('/', 'layout');
   if (results.some((result) => result.error)) {
-    return { success: false, message: 'L’ordre des photos n’a pas pu être entièrement enregistré. Réessayez.' };
+    return { success: false, message: 'El orden de las fotos no se pudo grabar completamente. Inténtelo de nuevo.' };
   }
-  return { success: true, message: 'Ordre des photos mis à jour.' };
+  return { success: true, message: 'Orden de las fotos actualizadas.' };
 }

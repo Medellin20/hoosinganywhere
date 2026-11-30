@@ -12,25 +12,25 @@ import type { PropertyType, PropertyWithRelations } from '@/types/database';
 import { SectionHeading } from '@/components/ui/section-heading';
 
 const PROPERTY_TYPE_LABELS: Record<PropertyType, string> = {
-  appartement: 'Appartement',
-  studio: 'Studio',
-  maison: 'Maison',
-  chambre: 'Chambre',
+  appartement: 'Apartamento',
+  studio: 'Estudio',
+  maison: 'Casa',
+  chambre: 'Habitación',
   loft: 'Loft',
-  duplex: 'Duplex',
+  duplex: 'Dúplex',
 };
 
-const priceFormatter = new Intl.NumberFormat('fr-FR', {
+const priceFormatter = new Intl.NumberFormat('es-ES', {
   style: 'currency',
   currency: 'EUR',
   maximumFractionDigits: 0,
 });
 
-const numberFormatter = new Intl.NumberFormat('fr-FR', {
+const numberFormatter = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 0,
 });
 
-const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
+const dateFormatter = new Intl.DateTimeFormat('es-ES', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -38,20 +38,20 @@ const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
 });
 
 function getAvailability(property: PropertyWithRelations) {
-  if (property.status === 'reserved') return 'Réservé';
-  if (property.status === 'rented') return 'Loué';
-  if (property.status !== 'available') return 'Disponibilité sur demande';
+  if (property.status === 'reserved') return 'Reservado';
+  if (property.status === 'rented') return 'Alquilado';
+  if (property.status !== 'available') return 'Disponibilidad previa solicitud';
 
   if (property.available_from) {
     const today = new Intl.DateTimeFormat('sv-SE', {
       timeZone: 'Europe/Madrid',
     }).format(new Date());
     if (property.available_from > today) {
-      return `Disponible à partir du ${dateFormatter.format(new Date(`${property.available_from}T12:00:00`))}`;
+      return `Disponible a partir del ${dateFormatter.format(new Date(`${property.available_from}T12:00:00`))}`;
     }
   }
 
-  return 'Disponible immédiatement';
+  return 'Disponible inmediatamente';
 }
 
 export function FeaturedProperties({
@@ -66,15 +66,15 @@ export function FeaturedProperties({
       <div className="container-app">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <SectionHeading
-            eyebrow="Sélection"
-            title="Appartements à la une"
-            description="Découvrez notre sélection d’appartements à louer en Espagne."
+            eyebrow="Selección"
+            title="Apartamentos en primera línea"
+            description="Descubra nuestra selección de apartamentos en alquiler en España."
           />
           <Link
             href="/appartements"
             className="inline-flex h-11 items-center gap-2 rounded-xl border border-ink-200 bg-white px-5 text-sm font-semibold text-ink-700 transition-colors hover:bg-sand-100"
           >
-            Tous les appartements
+            Todos los apartamentos
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -95,7 +95,7 @@ export function FeaturedProperties({
                     <Link
                       href={`/appartements/${property.slug}`}
                       className="relative block aspect-[4/3] overflow-hidden bg-sand-200"
-                      aria-label={`Voir ${property.title}`}
+                      aria-label={`Véase ${property.title}`}
                     >
                       {primaryImage ? (
                         <Image
@@ -112,7 +112,7 @@ export function FeaturedProperties({
                       )}
                       <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink-800 shadow-soft">
                         <Sparkles className="h-3.5 w-3.5 text-brick-500" aria-hidden="true" />
-                        À la une
+                        Destacados
                       </span>
                       <span className="absolute bottom-4 left-4 rounded-full bg-ink-950/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
                         {getAvailability(property)}
@@ -145,7 +145,7 @@ export function FeaturedProperties({
                         <span className="text-xl font-extrabold text-ink-900">
                           {priceFormatter.format(property.monthly_price)}
                         </span>
-                        <span className="ml-1 text-sm text-ink-400">/ mois</span>
+                        <span className="ml-1 text-sm text-ink-400">/ mes</span>
                       </p>
 
                       <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -153,7 +153,7 @@ export function FeaturedProperties({
                           href={`/appartements/${property.slug}`}
                           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ink-700 px-3 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-ink-800"
                         >
-                          Voir l’appartement
+                          Ver apartamento
                           <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                         </Link>
                         <Link
@@ -161,7 +161,7 @@ export function FeaturedProperties({
                           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-canal-200 bg-canal-50 px-3 py-2 text-center text-sm font-semibold text-canal-800 transition-colors hover:bg-canal-100"
                         >
                           <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          Demander une visite
+                          Solicitar una visita
                         </Link>
                       </div>
                     </div>
@@ -172,7 +172,7 @@ export function FeaturedProperties({
           </div>
         ) : (
           <p className="mt-9 rounded-2xl border border-dashed border-ink-200 bg-sand-50 p-6 text-center text-ink-500">
-            Aucun appartement à la une pour le moment.
+            No hay apartamentos en primera línea por el momento.
           </p>
         )}
       </div>

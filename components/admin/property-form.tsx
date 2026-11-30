@@ -1,6 +1,6 @@
 'use client';
 
-import { frenchLabel } from '@/lib/utils/french-display';
+import { spanishLabel } from '@/lib/utils/spanish-display';
 
 import { useAdminAction } from '@/lib/hooks/use-admin-action';
 
@@ -26,14 +26,21 @@ import { slugify } from '@/lib/utils/format';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import type { Amenity, Property } from '@/types/database';
 
+const PROPERTY_DETAIL_VALUES = {
+  contractType: ['Période indéterminée', 'Durée déterminée', 'Location temporaire'],
+  interiorType: ['Non meublé', 'Semi-meublé', 'Meublé'],
+  maintenanceCondition: ['Excellent', 'Bien', 'À rafraîchir', 'À rénover'],
+  constructionType: ['Bâtiment existant', 'Construction neuve'],
+};
+
 const BOOLEAN_FIELDS: { key: keyof PropertyInput; label: string }[] = [
-  { key: 'hasElevator', label: 'Ascenseur' },
-  { key: 'hasBalcony', label: 'Balcon' },
-  { key: 'hasTerrace', label: 'Terrasse' },
-  { key: 'hasParking', label: 'Parking' },
-  { key: 'hasGarage', label: 'Garage' },
-  { key: 'hasGarden', label: 'Jardin' },
-  { key: 'isFurnished', label: 'Meublé' },
+  { key: 'hasElevator', label: 'Ascensor' },
+  { key: 'hasBalcony', label: 'Balcón' },
+  { key: 'hasTerrace', label: 'Terraza' },
+  { key: 'hasParking', label: 'Aparcamiento' },
+  { key: 'hasGarage', label: 'Garaje' },
+  { key: 'hasGarden', label: 'Jardín' },
+  { key: 'isFurnished', label: 'Amueblado' },
 ];
 
 function propertyToFormValues(property: Property, amenityIds: string[]): PropertyInput {
@@ -191,7 +198,7 @@ export function PropertyForm({
 
   function onSubmit(data: PropertyInput) {
     if (slugExists) {
-      setError('slug', { type: 'validate', message: 'Cet identifiant est déjà utilisé.' });
+      setError('slug', { type: 'validate', message: 'Este identificador ya se ha utilizado.' });
       return;
     }
 
@@ -219,22 +226,22 @@ export function PropertyForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit, () => toast.error('Merci de corriger les champs indiqués.'))} className="space-y-8">
+    <form onSubmit={handleSubmit(onSubmit, () => toast.error('Por favor, corrija los campos indicados.'))} className="space-y-8">
       {/* INFORMATIONS GÉNÉRALES */}
-      <FormSection title="Informations générales">
+      <FormSection title="Información general">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <Label htmlFor="title">Titre</Label>
+            <Label htmlFor="title">Título</Label>
             <Input id="title" error={slugExists ? 'duplicate' : errors.title?.message} {...register('title')} />
             <FieldError message={errors.title?.message} />
             {slugExists && (
               <p role="alert" className="mt-1.5 text-xs font-medium text-brick-500">
-                Un appartement porte déjà ce titre ou utilise cet identifiant.
+                Un apartamento ya lleva este título o utiliza este identificador.
             </p>
             )}
             {availabilityError && (
               <p role="alert" className="mt-1.5 text-xs font-medium text-brick-500">
-                Impossible de vérifier si cet appartement existe déjà. Réessayez dans un instant.
+                No se puede verificar si este apartamento ya existe. Intente de nuevo en un momento.
               </p>
             )}
           </div>
@@ -253,7 +260,7 @@ export function PropertyForm({
                 className="mb-1.5 flex items-center gap-1 text-xs font-medium text-canal-600 hover:underline"
               >
                 <Wand2 className="h-3 w-3" />
-                Générer depuis le titre
+                Generar desde el título
               </button>
             </div>
             <Input
@@ -268,11 +275,11 @@ export function PropertyForm({
                 },
               })}
             />
-            <FieldError message={slugExists ? 'Cet identifiant est déjà utilisé.' : errors.slug?.message} />
-            {isCheckingSlug && <p className="mt-1.5 text-xs text-ink-400">Vérification de l’existence du bien…</p>}
+            <FieldError message={slugExists ? 'Este identificador ya se ha utilizado.' : errors.slug?.message} />
+            {isCheckingSlug && <p className="mt-1.5 text-xs text-ink-400">Verificación de la existencia del bien...</p>}
           </div>
           <div>
-            <Label htmlFor="propertyType">Catégorie</Label>
+            <Label htmlFor="propertyType">Categoría</Label>
             <Select id="propertyType" {...register('propertyType')}>
               {PROPERTY_TYPES.map((t) => (
                 <option key={t.value} value={t.value}>
@@ -282,13 +289,13 @@ export function PropertyForm({
             </Select>
           </div>
           <div>
-            <Label htmlFor="status">Statut</Label>
+            <Label htmlFor="status">Situación</Label>
             <Select id="status" {...register('status')}>
-              <option value="draft">Brouillon</option>
+              <option value="draft">Borrador</option>
               <option value="available">Disponible</option>
-              <option value="reserved">Réservé</option>
-              <option value="rented">Loué</option>
-              <option value="unavailable">Indisponible</option>
+              <option value="reserved">Reservado</option>
+              <option value="rented">Alquilado</option>
+              <option value="unavailable">No disponible</option>
             </Select>
           </div>
         </div>
@@ -296,48 +303,48 @@ export function PropertyForm({
         <div className="mt-4 flex flex-wrap gap-6">
           <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-700">
             <Checkbox {...register('isPublished')} />
-            Publié (visible sur le site public)
+            Publicado (visible en el sitio web público)
           </label>
           <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-700">
             <Checkbox {...register('isFeatured')} />
-            Mettre en avant sur la page d’accueil
+            Poner de relieve en la página de inicio
           </label>
         </div>
       </FormSection>
 
       {/* LOCALISATION */}
-      <FormSection title="Localisation">
+      <FormSection title="Localización">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <Label htmlFor="address">Adresse complète</Label>
-            <Input id="address" placeholder="Communiquée au client après confirmation de la visite" {...register('address')} />
+            <Label htmlFor="address">Dirección completa</Label>
+            <Input id="address" placeholder="Comunicada al cliente tras la confirmación de la visita" {...register('address')} />
           </div>
           <div>
-            <Label htmlFor="city">Ville</Label>
+            <Label htmlFor="city">Ciudad</Label>
             <Input id="city" placeholder="Ex. Madrid" {...register('city')} />
             <FieldError message={errors.city?.message} />
           </div>
           <div>
-            <Label htmlFor="postalCode">Code postal</Label>
+            <Label htmlFor="postalCode">Código postal</Label>
             <Input id="postalCode" {...register('postalCode')} />
           </div>
           <div>
-            <Label htmlFor="neighborhood">Quartier</Label>
+            <Label htmlFor="neighborhood">Barrio</Label>
             <Input id="neighborhood" {...register('neighborhood')} />
           </div>
         </div>
       </FormSection>
 
       {/* TARIFS */}
-      <FormSection title="Tarifs">
+      <FormSection title="Tarifas">
         <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
           <div>
-            <Label htmlFor="monthlyPrice">Loyer mensuel (€)</Label>
+            <Label htmlFor="monthlyPrice">Alquiler mensual (€)</Label>
             <Input id="monthlyPrice" type="number" step="1" {...register('monthlyPrice')} />
             <FieldError message={errors.monthlyPrice?.message} />
           </div>
           <div>
-            <Label htmlFor="depositAmount">Dépôt de garantie (€)</Label>
+            <Label htmlFor="depositAmount">Depósito de garantía (€)</Label>
             <Input id="depositAmount" type="number" step="1" {...register('depositAmount')} />
             <FieldError message={errors.depositAmount?.message} />
           </div>
@@ -345,49 +352,49 @@ export function PropertyForm({
       </FormSection>
 
       {/* CARACTÉRISTIQUES */}
-      <FormSection title="Caractéristiques">
+      <FormSection title="Características">
         <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-4">
           <div>
-            <Label htmlFor="surfaceM2">Surface (m²)</Label>
+            <Label htmlFor="surfaceM2">Superficie (m²)</Label>
             <Input id="surfaceM2" type="number" step="0.5" {...register('surfaceM2')} />
             <FieldError message={errors.surfaceM2?.message} />
           </div>
           <div>
-            <Label htmlFor="bedrooms">Chambres</Label>
+            <Label htmlFor="bedrooms">Salas</Label>
             <Input id="bedrooms" type="number" {...register('bedrooms')} />
             <FieldError message={errors.bedrooms?.message} />
           </div>
           <div>
-            <Label htmlFor="bathrooms">Salles de bain</Label>
+            <Label htmlFor="bathrooms">Baños</Label>
             <Input id="bathrooms" type="number" {...register('bathrooms')} />
             <FieldError message={errors.bathrooms?.message} />
           </div>
           <div>
-            <Label htmlFor="rooms">Pièces / espaces</Label>
+            <Label htmlFor="rooms">Estancias</Label>
             <Input id="rooms" type="number" {...register('rooms')} />
             <FieldError message={errors.rooms?.message} />
           </div>
           <div>
-            <Label htmlFor="floor">Étage</Label>
+            <Label htmlFor="floor">Planta</Label>
             <Input id="floor" type="number" {...register('floor')} />
             <FieldError message={errors.floor?.message} />
           </div>
           <div>
-            <Label htmlFor="floorsCount">Nombre d’étages</Label>
+            <Label htmlFor="floorsCount">Número de plantas</Label>
             <Input id="floorsCount" type="number" min="1" {...register('floorsCount')} />
             <FieldError message={errors.floorsCount?.message} />
           </div>
           <div>
-            <Label htmlFor="volumeM3">Volume (m³)</Label>
+            <Label htmlFor="volumeM3">Volumen (m³)</Label>
             <Input id="volumeM3" type="number" step="0.5" {...register('volumeM3')} />
             <FieldError message={errors.volumeM3?.message} />
           </div>
           <div>
-            <Label htmlFor="availableFrom">Disponible à partir du</Label>
+            <Label htmlFor="availableFrom">Disponible a partir del</Label>
             <Input id="availableFrom" type="date" {...register('availableFrom')} />
           </div>
           <div>
-            <Label htmlFor="minimumStayMonths">Durée minimale (mois)</Label>
+            <Label htmlFor="minimumStayMonths">Duración mínima (meses)</Label>
             <Input id="minimumStayMonths" type="number" {...register('minimumStayMonths')} />
             <FieldError message={errors.minimumStayMonths?.message} />
           </div>
@@ -403,54 +410,46 @@ export function PropertyForm({
         </div>
       </FormSection>
 
-      <FormSection title="Séjour et état du bien">
+      <FormSection title="Estancia y estado de la vivienda">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <Label htmlFor="contractType">Type de contrat</Label>
+            <Label htmlFor="contractType">Tipo de contrato</Label>
             <Select id="contractType" {...register('contractType')}>
-              <option value="Période indéterminée">Durée indéterminée</option>
-              <option value="Durée déterminée">Durée déterminée</option>
-              <option value="Location temporaire">Location temporaire</option>
+              <PropertyDetailOptions values={PROPERTY_DETAIL_VALUES.contractType} current={property?.contract_type} />
             </Select>
           </div>
           <div>
-            <Label htmlFor="interiorType">Intérieur</Label>
+            <Label htmlFor="interiorType">Interior</Label>
             <Select id="interiorType" {...register('interiorType')}>
-              <option value="Non meublé">Non meublé</option>
-              <option value="Semi-meublé">Semi-meublé</option>
-              <option value="Meublé">Meublé</option>
+              <PropertyDetailOptions values={PROPERTY_DETAIL_VALUES.interiorType} current={property?.interior_type} />
             </Select>
           </div>
           <div>
-            <Label htmlFor="maintenanceCondition">État d’entretien</Label>
+            <Label htmlFor="maintenanceCondition">Estado de mantenimiento</Label>
             <Select id="maintenanceCondition" {...register('maintenanceCondition')}>
-              <option value="Excellent">Excellent</option>
-              <option value="Bien">Bien</option>
-              <option value="À rafraîchir">À rafraîchir</option>
-              <option value="À rénover">À rénover</option>
+              <PropertyDetailOptions values={PROPERTY_DETAIL_VALUES.maintenanceCondition} current={property?.maintenance_condition} />
             </Select>
           </div>
         </div>
       </FormSection>
 
-      <FormSection title="Construction et énergie">
+      <FormSection title="Construcción y energía">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <Label htmlFor="constructionType">Type de construction</Label>
+            <Label htmlFor="constructionType">Tipo de construcción</Label>
             <Select id="constructionType" {...register('constructionType')}>
-              <option value="Bâtiment existant">Bâtiment existant</option>
-              <option value="Construction neuve">Construction neuve</option>
+              <PropertyDetailOptions values={PROPERTY_DETAIL_VALUES.constructionType} current={property?.construction_type} />
             </Select>
           </div>
           <div>
-            <Label htmlFor="constructionYear">Année de construction</Label>
+            <Label htmlFor="constructionYear">Año de construcción</Label>
             <Input id="constructionYear" type="number" min="1000" max="2200" {...register('constructionYear')} />
             <FieldError message={errors.constructionYear?.message} />
           </div>
           <div>
-            <Label htmlFor="energyLabel">Classe énergétique</Label>
+            <Label htmlFor="energyLabel">Clase energética</Label>
             <Select id="energyLabel" {...register('energyLabel')}>
-              <option value="">Non renseigné</option>
+              <option value="">Sin información</option>
               {['A++++', 'A+++', 'A++', 'A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G'].map((label) => (
                 <option key={label} value={label}>{label}</option>
               ))}
@@ -460,7 +459,7 @@ export function PropertyForm({
       </FormSection>
 
       {/* ÉQUIPEMENTS */}
-      <FormSection title="Équipements">
+      <FormSection title="Equipo">
         <Controller
           control={control}
           name="amenityIds"
@@ -477,7 +476,7 @@ export function PropertyForm({
                         else field.onChange((field.value ?? []).filter((id) => id !== amenity.id));
                       }}
                     />
-                    {frenchLabel(amenity.label_fr)}
+                    {spanishLabel(amenity.label_fr)}
                   </label>
                 );
               })}
@@ -489,7 +488,7 @@ export function PropertyForm({
       <div className="sticky bottom-4 flex justify-end">
         <Button type="submit" size="lg" isLoading={isPending} className="w-full shadow-lifted sm:w-auto">
           <Save className="h-4.5 w-4.5" />
-          {mode === 'create' ? 'Créer le bien' : 'Enregistrer les modifications'}
+          {mode === 'create' ? 'Crear la ficha' : 'Guardar cambios'}
         </Button>
       </div>
     </form>
@@ -503,4 +502,9 @@ function FormSection({ title, children }: { title: string; children: React.React
       {children}
     </div>
   );
+}
+
+function PropertyDetailOptions({ values, current }: { values: string[]; current?: string }) {
+  const options = current && !values.includes(current) ? [...values, current] : values;
+  return options.map((value) => <option key={value} value={value}>{spanishLabel(value)}</option>);
 }

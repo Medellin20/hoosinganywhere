@@ -1,30 +1,30 @@
 import { z } from 'zod';
 
 export const adminLoginSchema = z.object({
-  password: z.string().min(1, 'Merci de saisir le mot de passe.'),
+  password: z.string().min(1, 'Gracias por introducir la contraseña.'),
 });
 
 export const bankSettingsSchema = z.object({
-  beneficiaryName: z.string().trim().min(2, 'Merci d’indiquer le bénéficiaire.'),
-  iban: z.string().trim().min(10, 'IBAN invalide.'),
-  bic: z.string().trim().max(20, 'BIC invalide.').optional().or(z.literal('')),
-  bankName: z.string().trim().min(2, 'Merci d’indiquer le nom de la banque.'),
-  paymentInstructions: z.string().trim().min(5, 'Merci d’indiquer des instructions de paiement.'),
-  defaultDepositAmount: z.coerce.number().min(0, 'Le dépôt de garantie doit être positif ou nul.'),
+  beneficiaryName: z.string().trim().min(2, 'Por favor, indique el beneficiario.'),
+  iban: z.string().trim().min(10, 'IBAN inválido.'),
+  bic: z.string().trim().max(20, 'BIC inválido.').optional().or(z.literal('')),
+  bankName: z.string().trim().min(2, 'Por favor, indique el nombre del banco.'),
+  paymentInstructions: z.string().trim().min(5, 'Por favor, indique las instrucciones de pago.'),
+  defaultDepositAmount: z.coerce.number().min(0, 'El depósito de garantía debe ser positivo o nulo.'),
   showOnConfirmations: z.boolean(),
 });
 
 export type BankSettingsInput = z.infer<typeof bankSettingsSchema>;
 
 export const siteSettingsSchema = z.object({
-  footerPhone: z.string().trim().min(6, 'Saisissez un numéro de téléphone valide.').max(30, 'Le numéro ne peut pas dépasser 30 caractères.'),
-  paymentLink: z.string().trim().url('Saisissez un lien de paiement valide.').or(z.literal('')),
+  footerPhone: z.string().trim().min(6, 'Introduzca un número de teléfono válido.').max(30, 'El número no podrá exceder de 30 caracteres.'),
+  paymentLink: z.string().trim().url('Introduzca un enlace de pago válido.').or(z.literal('')),
   showPaymentLink: z.boolean(),
-  viewingFee: z.coerce.number().min(0, 'Les frais de visite doivent être positifs ou nuls.'),
+  viewingFee: z.coerce.number().min(0, 'Los gastos de visita deberán ser positivos o nulos.'),
   showOnConfirmations: z.boolean(),
 }).refine(({ showPaymentLink, paymentLink }) => !showPaymentLink || Boolean(paymentLink), {
   path: ['paymentLink'],
-  message: 'Saisissez un lien de paiement pour l’afficher.',
+  message: 'Introduzca un enlace de pago para mostrar.',
 });
 
 export type SiteSettingsInput = z.infer<typeof siteSettingsSchema>;

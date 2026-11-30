@@ -11,7 +11,7 @@ function load(sendMail) {
     process: { env: {
       GMAIL_USER: 'sender@example.com', GMAIL_APP_PASSWORD: 'test-password', ALERT_EMAIL: 'admin@example.com',
     } },
-    require: (name) => name === '@/lib/utils/french-display' ? loadFrenchDisplay() : name === 'server-only' ? {} : {
+    require: (name) => name === '@/lib/utils/spanish-display' ? loadSpanishDisplay() : name === 'server-only' ? {} : {
       createTransport: () => ({
         verify: () => { throw new Error('Redundant SMTP verification'); },
         sendMail,
@@ -55,9 +55,9 @@ test('preserves delivery failure reporting', async () => {
   assert.equal(result.reason, 'delivery_failed');
 });
 
-function loadFrenchDisplay() {
+function loadSpanishDisplay() {
   const context = { exports: {} };
-  vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/utils/french-display.ts', 'utf8'), {
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/utils/spanish-display.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017 },
   }).outputText, context);
   return context.exports;
@@ -65,9 +65,9 @@ function loadFrenchDisplay() {
 
 test('localizes email labels and known values while preserving submitted content', async () => {
   const details = {
-    'Animaux de compagnie': 'Oui',
-    'Contrat de travail': 'CDI',
-    'Intérieur': 'Ongemeubileerd',
+    'Animales de compañía': 'Sí',
+    'Contrato de trabajo': 'CDI',
+    'Interior': 'Ongemeubileerd',
     Message: 'Oui, je souhaite visiter. <script>test</script>',
     Client: 'François Dupont',
     Email: 'francois@example.com',
@@ -75,14 +75,15 @@ test('localizes email labels and known values while preserving submitted content
   const before = JSON.stringify(details);
   let delivered;
   const send = load(async (message) => { delivered = message; return { messageId: 'test-id' }; });
-  assert.equal((await send('Nouvelle demande de visite — VIS-123', details)).sent, true);
-  assert.equal(delivered.subject, 'Nouvelle demande de visite — VIS-123');
-  assert.match(delivered.text, /Animaux de compagnie: Oui/);
-  assert.match(delivered.text, /Contrat de travail: CDI/);
-  assert.match(delivered.text, /Intérieur: Non meublé/);
+  assert.equal((await send('Nueva solicitud de visita — VIS-123', details)).sent, true);
+  assert.equal(delivered.subject, 'Nueva solicitud de visita — VIS-123');
+  assert.match(delivered.text, /Animales de compañía: Sí/);
+  assert.match(delivered.text, /Contrato de trabajo: Contrato indefinido/);
+  assert.match(delivered.text, /Interior: Sin amueblar/);
   assert(delivered.text.includes(details.Message));
   assert(delivered.text.includes(details.Client));
-  assert(delivered.html.includes('lang="fr"'));
+  assert(delivered.html.includes('lang="es"'));
+  assert.equal(delivered.from.name, 'ImmoSpain');
   assert(!delivered.html.includes('<script>'));
   assert.equal(JSON.stringify(details), before);
 });

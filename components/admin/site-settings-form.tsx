@@ -42,7 +42,7 @@ export function SiteSettingsForm({
         toast.error(result.message);
         return;
       }
-      toast.success('Le lien de paiement a été enregistré.');
+      toast.success('Se registró el enlace de pago.');
 
       if (data.showOnConfirmations === bankSettings.show_on_confirmations) return;
 
@@ -55,38 +55,38 @@ export function SiteSettingsForm({
         defaultDepositAmount: bankSettings.default_deposit_amount,
         showOnConfirmations: data.showOnConfirmations,
       });
-      if (!bankResult.success) toast.error(`Le lien de paiement a été enregistré. La mise à jour des coordonnées bancaires a échoué : ${bankResult.message}`);
+      if (!bankResult.success) toast.error(`Se registró el enlace de pago. La actualización de los datos bancarios falló: ${bankResult.message}`);
     });
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <Label htmlFor="footerPhone">Téléphone de contact et de confirmation de paiement</Label>
+        <Label htmlFor="footerPhone">Teléfono de contacto y confirmación de pago</Label>
         <Input id="footerPhone" type="tel" placeholder="+31649496257" {...register('footerPhone')} />
         <FieldError message={errors.footerPhone?.message} />
-        <p className="mt-1 text-xs text-ink-400">Ce numéro apparaît dans le pied de page, sur la page de contact et dans les confirmations de paiement via WhatsApp.</p>
+        <p className="mt-1 text-xs text-ink-400">Este número aparece en el pie de página, en la página de contacto y en las confirmaciones de pago a través de WhatsApp.</p>
       </div>
       <div>
-        <Label htmlFor="viewingFee">Frais de visite (€)</Label>
+        <Label htmlFor="viewingFee">Gastos de visita (€)</Label>
         <Input id="viewingFee" type="number" min="0" step="0.01" {...register('viewingFee')} />
         <FieldError message={errors.viewingFee?.message} />
-        <p className="mt-1 text-xs text-ink-400">Ce montant s’applique aux visites de tous les appartements.</p>
+        <p className="mt-1 text-xs text-ink-400">Este importe se aplica a las visitas de todos los apartamentos.</p>
       </div>
       <div>
-        <Label htmlFor="paymentLink">Lien de paiement</Label>
+        <Label htmlFor="paymentLink">Enlace de pago</Label>
         <Input id="paymentLink" type="url" {...register('paymentLink')} />
         <FieldError message={errors.paymentLink?.message} />
-        <p className="mt-1 text-xs text-ink-400">Ce lien sert au paiement des visites et des réservations.</p>
+        <p className="mt-1 text-xs text-ink-400">Este enlace sirve para el pago de visitas y reservas.</p>
       </div>
       <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-100 bg-sand-50 p-3.5">
         <Checkbox id="showPaymentLink" {...register('showPaymentLink')} />
         <span>
           <span className="block text-sm font-semibold text-ink-800">
-            Afficher le lien de paiement
+            Mostrar enlace de pago
           </span>
           <span className="mt-0.5 block text-xs text-ink-500">
-            Afficher le lien de paiement sur les pages de confirmation.
+            Mostrar el enlace de pago en las páginas de confirmación.
           </span>
         </span>
       </label>
@@ -94,16 +94,16 @@ export function SiteSettingsForm({
         <Checkbox id="showOnConfirmations" {...register('showOnConfirmations')} />
         <span>
           <span className="block text-sm font-semibold text-ink-800">
-            Afficher les coordonnées bancaires sur les pages de confirmation
+            Mostrar los datos bancarios en las páginas de confirmación
           </span>
           <span className="mt-0.5 block text-xs text-ink-500">
-            Afficher les coordonnées bancaires à côté du lien de paiement après une demande de visite ou de réservation.
+            Mostrar los datos bancarios junto al enlace de pago después de una solicitud de visita o reserva.
           </span>
         </span>
       </label>
       <Button type="submit" isLoading={isPending}>
         <Save className="h-4 w-4" />
-        Enregistrer
+        Guardar
       </Button>
     </form>
   );

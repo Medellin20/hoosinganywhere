@@ -18,7 +18,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { formatContactPhoneInput } from '@/lib/utils/phone';
 
-const STEPS = ['Vos coordonnées', 'Votre projet de location'] as const;
+const STEPS = ['Sus datos de contacto', 'Su proyecto de alquiler'] as const;
 
 export function ReservationForm({
   propertyId,
@@ -117,16 +117,16 @@ export function ReservationForm({
             >
               <div className="flex items-center gap-2 text-ink-700">
                 <User className="h-5 w-5 text-canal-600" />
-                <h3 className="font-bold">Vos coordonnées</h3>
+                <h3 className="font-bold">Sus datos de contacto</h3>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="firstName">Prénom</Label>
+                  <Label htmlFor="firstName">Nombre</Label>
                   <Input id="firstName" {...register('firstName')} />
                   <FieldError message={errors.firstName?.message} />
                 </div>
                 <div>
-                  <Label htmlFor="lastName">Nom</Label>
+                  <Label htmlFor="lastName">Apellidos</Label>
                   <Input id="lastName" {...register('lastName')} />
                   <FieldError message={errors.lastName?.message} />
                 </div>
@@ -137,7 +137,7 @@ export function ReservationForm({
                 <FieldError message={errors.email?.message} />
               </div>
               <div>
-                <Label htmlFor="phone">Téléphone</Label>
+                <Label htmlFor="phone">Teléfono</Label>
                 <Input
                   id="phone"
                   type="tel"
@@ -161,23 +161,23 @@ export function ReservationForm({
             >
               <div className="flex items-center gap-2 text-ink-700">
                 <ClipboardList className="h-5 w-5 text-canal-600" />
-                <h3 className="font-bold">Votre projet de location</h3>
+                <h3 className="font-bold">Su proyecto de alquiler</h3>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="desiredMoveInDate">Date d’emménagement souhaitée</Label>
+                  <Label htmlFor="desiredMoveInDate">Fecha de traslado deseada</Label>
                   <Input id="desiredMoveInDate" type="date" min={minDate} {...register('desiredMoveInDate')} />
                   <FieldError message={errors.desiredMoveInDate?.message} />
                 </div>
                 <div>
-                  <Label htmlFor="durationMonths">Durée de location (mois)</Label>
+                  <Label htmlFor="durationMonths">Duración del alquiler (meses)</Label>
                   <Input id="durationMonths" type="number" min={1} max={60} {...register('durationMonths')} />
                   <FieldError message={errors.durationMonths?.message} />
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="occupantsCount">Nombre d’occupants</Label>
+                  <Label htmlFor="occupantsCount">Número de ocupantes</Label>
                   <Select id="occupantsCount" {...register('occupantsCount')}>
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((number) => (
                       <option key={number} value={number}>{number}</option>
@@ -187,33 +187,33 @@ export function ReservationForm({
                 </div>
                 <label className="flex cursor-pointer items-center gap-2.5 pt-7 text-sm text-ink-700">
                   <Checkbox {...register('hasPets')} />
-                  Je voyage avec un ou plusieurs animaux de compagnie
+                  Viajo con una o más mascotas
                 </label>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="monthlyIncome">Revenu mensuel approximatif (€)</Label>
+                  <Label htmlFor="monthlyIncome">Ingresos mensuales aproximados (€)</Label>
                   <Input id="monthlyIncome" type="number" min={0} step="50" {...register('monthlyIncome')} />
                   <FieldError message={errors.monthlyIncome?.message} />
                 </div>
                 <div>
-                  <Label htmlFor="employmentContract">Contrat de travail</Label>
+                  <Label htmlFor="employmentContract">Contrato de trabajo</Label>
                   <Select id="employmentContract" {...register('employmentContract')}>
-                    <option value="">Sélectionnez votre contrat</option>
-                    <option value="CDI">Contrat à durée indéterminée (CDI)</option><option value="CDD">Contrat à durée déterminée</option>
-                    <option value="Indépendant">Indépendant</option><option value="Intérim">Intérim</option>
-                    <option value="Étudiant">Étudiant</option><option value="Autre">Autre</option>
+                    <option value="">Seleccione su contrato</option>
+                    <option value="CDI">Contrato indefinido</option><option value="CDD">Contrato temporal</option>
+                    <option value="Indépendant">Autónomo/a</option><option value="Intérim">Trabajo eventual</option>
+                    <option value="Étudiant">Estudiante</option><option value="Autre">Otro</option>
                   </Select>
                   <FieldError message={errors.employmentContract?.message} />
                 </div>
               </div>
               <div>
-                <Label htmlFor="originCity">Ville d’origine</Label>
+                <Label htmlFor="originCity">Ciudad de origen</Label>
                 <Input id="originCity" {...register('originCity')} />
                 <FieldError message={errors.originCity?.message} />
               </div>
               <div>
-                <Label htmlFor="message">Message complémentaire (facultatif)</Label>
+                <Label htmlFor="message">Mensaje complementario (opcional)</Label>
                 <Textarea id="message" rows={4} {...register('message')} />
                 <FieldError message={errors.message?.message} />
               </div>
@@ -230,7 +230,7 @@ export function ReservationForm({
               className="space-y-4"
             >
               <p className="rounded-xl bg-canal-50 p-4 text-sm leading-relaxed text-ink-600">
-                Les frais de réservation s’élèvent à 50 % d’un mois de loyer ({reservationFee}). Cliquez sur « Continuer » pour envoyer votre dossier et accéder au paiement.
+                Los gastos de reserva son del 50 % de un mes de alquiler ({reservationFee}). Pulsa «Continuar» para enviar tu expediente y acceder al pago.
               </p>
             </motion.div>
           )}
@@ -244,11 +244,11 @@ export function ReservationForm({
             className={cn('w-full sm:w-auto', step === 0 && 'hidden sm:inline-flex sm:invisible')}
           >
             <ArrowLeft className="h-4 w-4" />
-            Retour
+            Volver
           </Button>
 
           <Button type="button" onClick={goNext} isLoading={isPending} className="w-full sm:w-auto">
-            Continuer
+            Continuar
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>

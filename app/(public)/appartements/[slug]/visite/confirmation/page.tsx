@@ -10,7 +10,7 @@ import { getBankSettings } from '@/lib/data/bank';
 import { BankTransferInstructions } from '@/components/shared/bank-transfer-instructions';
 import { formatPrice } from '@/lib/utils/format';
 
-export const metadata = { title: 'Demande de visite envoyée' };
+export const metadata = { title: 'Solicitud de visita enviada' };
 
 export default async function ViewingConfirmationPage({
   searchParams,
@@ -37,16 +37,16 @@ export default async function ViewingConfirmationPage({
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-8 ring-emerald-50/60">
             <CheckCircle2 className="h-7 w-7" />
           </div>
-          <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">Votre demande de visite a été reçue</h1>
-          <p className="mt-2 text-sm text-ink-500">Référence : <span className="font-bold text-canal-800">{viewing.reference}</span></p>
+          <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">Su solicitud de visita ha sido recibida</h1>
+          <p className="mt-2 text-sm text-ink-500">Referencia: <span className="font-bold text-canal-800">{viewing.reference}</span></p>
         </div>
 
         <div className="mt-6 grid gap-2 rounded-2xl border border-ink-100 bg-sand-100/50 p-4 text-left text-sm sm:grid-cols-2 sm:gap-x-8 sm:gap-y-3 sm:p-5">
-          <Row label="Logement" value={property?.title ?? '—'} />
-          <Row label="Date" value={formatDate(viewing.requested_date)} />
-          <Row label="Créneau" value={viewing.requested_time_slot} />
+          <Row label="Vivienda" value={property?.title ?? '—'} />
+          <Row label="Fecha" value={formatDate(viewing.requested_date)} />
+          <Row label="Horario" value={viewing.requested_time_slot} />
           <div className="flex items-center justify-between gap-3 border-t border-ink-100 pt-2 sm:border-0 sm:pt-0">
-            <span className="text-ink-500">Statut</span>
+            <span className="text-ink-500">Situación</span>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">{VIEWING_STATUS_LABELS[viewing.status] ?? viewing.status}</span>
           </div>
         </div>
@@ -54,11 +54,11 @@ export default async function ViewingConfirmationPage({
         <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.2fr)] lg:gap-5">
           {showPaymentLink && (
             <section className="rounded-2xl border border-canal-100 bg-canal-50/60 p-4 text-left sm:p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-canal-700">Frais de visite à régler</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-canal-700">Gastos de visita pendientes de pago</p>
               <p className="mt-1 text-3xl font-extrabold tracking-tight text-ink-900">{formatPrice(viewing.fee_amount)}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-600">Réglez les frais via le lien de paiement. Vous pouvez suivre votre demande dans votre dossier.</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-600">Abona los gastos mediante el enlace de pago. Puedes consultar el estado de la solicitud en tu expediente.</p>
               <a href={paymentLink} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-canal-800 px-4 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-canal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-canal-700 focus-visible:ring-offset-2">
-                Payer les frais de visite
+                Pagar gastos de visita
               </a>
             </section>
           )}
@@ -71,11 +71,11 @@ export default async function ViewingConfirmationPage({
 
         {(showPaymentLink || showBankDetails) && (
           <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-center text-sm leading-relaxed text-amber-950 sm:p-4">
-            Après le paiement, envoyez votre justificatif par e-mail à{' '}
+            Después del pago, envíe su justificante por correo electrónico a{' '}
             <a href="mailto:contacts@realestatenl.agency" className="underline">
               contacts@realestatenl.agency
             </a>{' '}
-            ou sur WhatsApp au{' '}
+            o por WhatsApp en el{' '}
             <a
               href={`https://wa.me/${confirmationPhone.replace(/\D/g, '')}`}
               target="_blank"
@@ -91,16 +91,16 @@ export default async function ViewingConfirmationPage({
           <Link href={`/appartements/${property.slug}/visite/recu?ref=${encodeURIComponent(viewing.reference)}`} className="min-w-0">
             <Button variant="outline" className="w-full whitespace-normal text-center leading-tight">
               <Download className="h-4 w-4" />
-              Télécharger le justificatif PDF
+              Descargar justificante en PDF
             </Button>
           </Link>
           <Link href="/mon-compte" className="min-w-0">
-            <Button variant="outline" className="w-full whitespace-normal text-center leading-tight">Suivre mon dossier</Button>
+            <Button variant="outline" className="w-full whitespace-normal text-center leading-tight">Consultar mi expediente</Button>
           </Link>
           <Link href="/appartements" className="min-w-0 sm:col-span-2 lg:col-span-1">
             <Button className="w-full whitespace-normal text-center leading-tight">
               <Home className="h-4 w-4" />
-              Voir d’autres logements
+              Ver otras viviendas
             </Button>
           </Link>
         </div>

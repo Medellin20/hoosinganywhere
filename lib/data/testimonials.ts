@@ -1,202 +1,202 @@
 export const TESTIMONIALS = [
   {
     name: 'Sushma Naipal',
-    quote: 'Je suis très satisfaite du service de RealEstate. Tout m’a été expliqué clairement et le suivi a été professionnel.',
+    quote: 'Estoy muy satisfecha con el servicio de ImmoSpain. Todo ha sido explicado claramente y el seguimiento ha sido profesional.',
   },
   {
     name: 'Ikrame Zizaoui',
-    quote: 'Grâce à RealEstate, j’ai vite trouvé un logement qui correspondait à mes attentes et à mon budget.',
+    quote: 'Gracias a ImmoSpain, encontré rápidamente una vivienda que se ajustaba a mis expectativas y a mi presupuesto.',
   },
   {
     name: 'Latifatu Umoru',
-    quote: 'La communication a été fluide dès le premier contact. Mes questions ont toujours reçu une réponse rapide.',
+    quote: 'La comunicación ha sido fluida desde el primer contacto. Mis preguntas siempre han recibido una respuesta rápida.',
   },
   {
     name: 'Leandra Geertsma',
-    quote: 'Un service fiable et professionnel. J’ai bénéficié d’un bon accompagnement tout au long de la démarche.',
+    quote: 'Un servicio confiable y profesional. A lo largo de todo el proceso he disfrutado de un buen acompañamiento.',
   },
   {
     name: 'Cynthia Dogodoe',
-    quote: 'RealEstate m’a beaucoup aidée à trouver un appartement adapté. Je recommande ce service.',
+    quote: 'ImmoSpain me ha ayudado mucho a encontrar un apartamento adecuado. Recomiendo este servicio.',
   },
   {
     name: 'Sabrin Ramdi',
-    quote: 'J’ai apprécié la transparence et la clarté des informations. Tout s’est déroulé sans surprise, avec un suivi sérieux.',
+    quote: 'He apreciado la transparencia y la claridad de la información y todo se ha desarrollado sin sorpresas, con un seguimiento serio.',
   },
   {
     name: 'Luuk de Laat',
-    quote: 'Mon expérience avec RealEstate a été très positive. L’équipe était aimable, joignable et serviable.',
+    quote: 'Mi experiencia con ImmoSpain fue muy positiva. El equipo era amable, contactable y servicial.',
   },
   {
     name: 'Kiara Patregnani',
-    quote: 'J’ai trouvé rapidement un logement qui répondait à toutes mes attentes.',
+    quote: 'Encontré rápidamente un alojamiento que satisfacía todas mis expectativas.',
   },
   {
     name: 'Ilias El Haddad Assoufi',
-    quote: 'De la première demande à la finalisation, tout a été géré avec professionnalisme.',
+    quote: 'Desde la primera solicitud hasta el final, todo se gestionó con profesionalidad.',
   },
   {
     name: 'Resham Jawalapersad',
-    quote: 'RealEstate prend vraiment le temps d’écouter les attentes de ses clients.',
+    quote: 'ImmoSpain realmente toma el tiempo de escuchar las expectativas de sus clientes.',
   },
   {
     name: 'Tamia Elskamp',
-    quote: 'Je suis très satisfaite de l’accompagnement personnalisé dont j’ai bénéficié.',
+    quote: 'Estoy muy satisfecha con el acompañamiento personalizado del que he disfrutado.',
   },
   {
     name: 'Christa Igbinosun',
-    quote: 'L’équipe était aimable et a répondu clairement à toutes mes questions.',
+    quote: 'El equipo era amable y respondió claramente a todas mis preguntas.',
   },
   {
     name: 'Giovanni Telg',
-    quote: 'Une expérience agréable du début à la fin. Tout était bien organisé, sans stress inutile.',
+    quote: 'Una experiencia agradable desde el principio hasta el final. Todo estaba bien organizado, sin estrés innecesario.',
   },
   {
     name: 'Ivonne Denswil',
-    quote: 'RealEstate m’a aidée à trouver rapidement un logement adapté.',
+    quote: 'ImmoSpain me ayudó a encontrar rápidamente una vivienda adecuada.',
   },
   {
     name: 'Susan Ok',
-    quote: 'Mes préoccupations ont été prises au sérieux et j’ai reçu des informations claires tout au long de la démarche.',
+    quote: 'Mis preocupaciones se han tomado en serio y he recibido información clara a lo largo de todo el proceso.',
   },
   {
     name: 'M. IRC Dolorita',
-    quote: 'Le service a été rapide, professionnel et efficace. Exactement ce dont j’avais besoin.',
+    quote: 'El servicio fue rápido, profesional y eficaz. Exactamente lo que yo necesitaba.',
   },
   {
     name: 'Sezar Alalawi',
-    quote: 'J’ai surtout apprécié la disponibilité de l’équipe.',
+    quote: 'Me gustó sobre todo la disponibilidad del equipo.',
   },
   {
     name: 'Mick Brak',
-    quote: 'Grâce à RealEstate, ma recherche de logement est devenue bien plus simple.',
+    quote: 'Gracias a ImmoSpain, mi búsqueda de alojamiento se ha vuelto mucho más simple.',
   },
   {
     name: 'Madhu Gierdharie',
-    quote: 'Un accompagnement professionnel et des engagements clairs. J’en suis très satisfait.',
+    quote: 'Un acompañamiento profesional y unos compromisos claros.',
   },
   {
     name: 'Ozhan Yildiz',
-    quote: 'On m’a proposé plusieurs options qui correspondaient à mes critères de recherche.',
+    quote: 'Me propusieron varias opciones que encajaban con mis criterios de búsqueda.',
   },
   {
     name: 'Canan Yildiz',
-    quote: 'La communication claire et rigoureuse de RealEstate m’a donné confiance.',
+    quote: 'La comunicación clara y rigurosa de ImmoSpain me dio confianza.',
   },
   {
     name: 'Ecrin Yusra Yildiz',
-    quote: 'Un excellent service. Ma demande a été traitée rapidement et avec soin.',
+    quote: 'Un excelente servicio. Mi solicitud fue tratada rápida y cuidadosamente.',
   },
   {
     name: 'Ebrar Yildiz',
-    quote: 'Je recommande volontiers RealEstate à toute personne qui recherche un logement.',
+    quote: 'Recomiendo ImmoSpain a cualquier persona que busque alojamiento.',
   },
   {
     name: 'Anne Roelf Datema',
-    quote: 'Tout m’a été expliqué étape par étape. Je savais exactement à quoi m’attendre.',
+    quote: 'Me explicaron todo paso a paso. Sabía exactamente qué esperar.',
   },
   {
     name: 'Svitlana Serdtceva',
-    quote: 'L’équipe réfléchit avec vous et cherche vraiment une solution adaptée.',
+    quote: 'El equipo te escucha y busca una solución que se adapte a ti.',
   },
   {
     name: 'Jannevienne Lacrum',
-    quote: 'Mon nouveau logement me plaît beaucoup. Merci à RealEstate pour son accompagnement.',
+    quote: 'Gracias a ImmoSpain por su acompañamiento.',
   },
   {
     name: 'Victoria Banari',
-    quote: 'Un partenaire fiable pendant ma recherche d’appartement.',
+    quote: 'Un socio confiable durante mi búsqueda de apartamento.',
   },
   {
     name: 'Hacer Asal',
-    quote: 'Le contact a été agréable et professionnel. J’ai toujours reçu des réponses rapides à mes questions.',
+    quote: 'El contacto ha sido agradable y profesional. Siempre he recibido respuestas rápidas a mis preguntas.',
   },
   {
     name: 'Sahil Hira',
-    quote: 'L’aide de RealEstate m’a fait gagner beaucoup de temps dans ma recherche.',
+    quote: 'La ayuda de ImmoSpain me ahorró mucho tiempo en la búsqueda.',
   },
   {
     name: 'İlia Ankov',
-    quote: 'J’ai beaucoup apprécié le service personnalisé et efficace.',
+    quote: 'Me gustó mucho el servicio personalizado y eficaz.',
   },
   {
     name: 'Nuray Kurtulmus',
-    quote: 'RealEstate a pris le temps d’écouter mes préférences et m’a fait des propositions adaptées.',
+    quote: 'ImmoSpain se tomó el tiempo de escuchar mis preferencias y me hizo propuestas adecuadas.',
   },
   {
     name: 'Stephanie Lopes Barreto',
-    quote: 'L’ensemble de la démarche s’est avéré bien plus simple que prévu.',
+    quote: 'La totalidad del proceso de seguimiento ha demostrado ser mucho más sencillo de lo previsto.',
   },
   {
     name: 'Mohamed Boudarra',
-    quote: 'Une équipe professionnelle qui comprend l’importance d’une bonne communication.',
+    quote: 'Un equipo profesional que comprende la importancia de una buena comunicación.',
   },
   {
     name: 'Fabian Wallenburg',
-    quote: 'Dès le départ, l’équipe m’a bien accueilli et a pris ma demande au sérieux.',
+    quote: 'Desde el principio, el equipo me recibió bien y se tomó en serio mi solicitud.',
   },
   {
     name: 'Sagar Balwant Gir',
-    quote: 'L’accompagnement a été clair, chaleureux et professionnel.',
+    quote: 'El acompañamiento ha sido claro, cálido y profesional.',
   },
   {
     name: 'Diornick Sanchez',
-    quote: 'J’avais des attentes précises pour mon logement et RealEstate en a bien tenu compte.',
+    quote: 'Tenía expectativas precisas para mi alojamiento y ImmoSpain las tuvo muy en cuenta.',
   },
   {
     name: 'Ina Volociuc',
-    quote: 'Une très bonne expérience. Je ferais de nouveau appel à leurs services.',
+    quote: 'Una experiencia muy buena, volveré a llamar a sus servicios.',
   },
   {
     name: 'Fadel Al-Taiy',
-    quote: 'Les informations sur le logement et la procédure étaient claires et faciles à comprendre.',
+    quote: 'La información sobre la vivienda y el procedimiento era clara y fácil de entender.',
   },
   {
     name: 'Nunu Nugraha',
-    quote: 'Je suis satisfait de la rapidité et de la qualité du service.',
+    quote: 'Estoy satisfecho con la rapidez y calidad del servicio.',
   },
   {
     name: 'Abderrafie Achalhi',
-    quote: 'Ma recherche s’est déroulée sans difficulté grâce à un accompagnement professionnel.',
+    quote: 'Mi búsqueda se desarrolló sin dificultades gracias a un acompañamiento profesional.',
   },
   {
     name: 'Miriam Lotfi',
-    quote: 'L’équipe est restée disponible pour répondre aux questions et apporter son aide tout au long de la démarche.',
+    quote: 'El equipo ha permanecido disponible para responder a las preguntas y prestar su ayuda a lo largo de todo el proceso.',
   },
   {
     name: 'Thais Petrona',
-    quote: 'J’ai apprécié la communication ouverte et claire de RealEstate.',
+    quote: 'Me gustó la comunicación abierta y clara de ImmoSpain.',
   },
   {
     name: 'Lucelia Santiago Ramos',
-    quote: 'J’ai trouvé l’approche personnalisée particulièrement appréciable.',
+    quote: 'He encontrado el acercamiento personalizado particularmente apreciable.',
   },
   {
     name: 'Elisabeth Cesar',
-    quote: 'Le suivi a été rigoureux et j’ai toujours été bien informée des prochaines étapes.',
+    quote: 'El seguimiento ha sido riguroso y siempre he estado bien informado de los próximos pasos.',
   },
   {
     name: 'Waheeda Laismohamedkham',
-    quote: 'Une collaboration agréable avec une équipe attentive à la satisfaction de ses clients.',
+    quote: 'Una colaboración agradable con un equipo atento a la satisfacción de sus clientes.',
   },
   {
     name: 'Dilara Joanne Kanber',
-    quote: 'RealEstate m’a aidée à trouver un logement qui répond à mes besoins quotidiens.',
+    quote: 'ImmoSpain me ayuda a encontrar un alojamiento que satisfaga mis necesidades diarias.',
   },
   {
     name: 'Vijay de Weever',
-    quote: 'Le service était professionnel et les échanges particulièrement agréables.',
+    quote: 'El servicio era profesional y los intercambios particularmente agradables.',
   },
   {
     name: 'Evelin Quintero Molina',
-    quote: 'Je suis heureuse d’avoir choisi RealEstate. L’accompagnement a grandement simplifié ma recherche.',
+    quote: 'Me alegro de haber elegido ImmoSpain. El acompañamiento simplificó mucho mi búsqueda.',
   },
   {
     name: 'Brian Wattana Veldboom',
-    quote: 'Du premier contact à la finalisation, mon expérience a été positive.',
+    quote: 'Desde el primer contacto hasta la finalización, mi experiencia ha sido positiva.',
   },
   {
     name: 'Nasr Eddine Daki Daki',
-    quote: 'Je recommande RealEstate pour la qualité de ses échanges, son professionnalisme et son accompagnement.',
+    quote: 'Recomiendo ImmoSpain por la calidad de sus intercambios, su profesionalidad y su acompañamiento.',
   },
 ] as const;

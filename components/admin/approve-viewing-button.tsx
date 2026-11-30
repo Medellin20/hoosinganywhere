@@ -22,10 +22,10 @@ export function ApproveViewingButton({ viewingId }: { viewingId: string }) {
           return;
         }
 
-        toast.success('Visite approuvée.');
+        toast.success('Visita aprobada.');
         router.refresh();
       } catch {
-        toast.error('Impossible d’approuver la visite. Réessayez.');
+        toast.error('No se puede aprobar la visita. Inténtelo de nuevo.');
       }
     });
   }
@@ -33,7 +33,7 @@ export function ApproveViewingButton({ viewingId }: { viewingId: string }) {
   return (
     <Button type="button" size="sm" variant="secondary" isLoading={isPending} onClick={handleApprove}>
       <CheckCircle2 className="h-4 w-4" />
-      Approuver la visite
+      Aprobar la visita
     </Button>
   );
 }

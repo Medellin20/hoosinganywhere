@@ -9,13 +9,13 @@ export async function submitContactMessage(input: ContactInput): Promise<ActionR
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Merci de corriger les champs indiqués.',
+      message: 'Por favor, corrija los campos indicados.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
 
   if (parsed.data.website) {
-    return { success: true, message: 'Votre message a été envoyé.' };
+    return { success: true, message: 'Su mensaje ha sido enviado.' };
   }
 
   const supabase = createAdminClient();
@@ -28,8 +28,8 @@ export async function submitContactMessage(input: ContactInput): Promise<ActionR
   });
 
   if (error) {
-    return { success: false, message: 'Une erreur est survenue, merci de réessayer.' };
+    return { success: false, message: 'Ha ocurrido un error, gracias por intentarlo de nuevo.' };
   }
 
-  return { success: true, message: 'Votre message a été envoyé. Nous vous répondrons rapidement.' };
+  return { success: true, message: 'Su mensaje ha sido enviado y le responderemos rápidamente.' };
 }

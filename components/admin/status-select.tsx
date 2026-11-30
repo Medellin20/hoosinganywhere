@@ -33,7 +33,7 @@ export function StatusSelect<T extends string>({
         toast.error(result.message);
       }
     } catch {
-      toast.error('Connexion impossible. Merci de réessayer.');
+      toast.error('Gracias por intentarlo de nuevo.');
     } finally {
       saving.current = false;
       setIsSaving(false);

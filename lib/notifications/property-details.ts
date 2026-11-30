@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/utils/site-url';
 type EmailDetails = Record<string, string | number | null | undefined>;
 
 function formatPrice(value: number): string {
-  return new Intl.NumberFormat('fr-FR', {
+  return new Intl.NumberFormat('es-ES', {
     style: 'currency',
     currency: 'EUR',
     maximumFractionDigits: 0,
@@ -16,7 +16,7 @@ function formatDate(value: string): string {
 
   if (!year || !month || !day) return value;
 
-  return new Intl.DateTimeFormat('fr-FR', {
+  return new Intl.DateTimeFormat('es-ES', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -40,42 +40,42 @@ export function getPropertyEmailDetails(
     .join(', ');
 
   return {
-    Logement: property.title,
-    'Lien vers l’annonce': `${getSiteUrl()}/appartements/${property.slug}`,
-    Type: property.property_type,
-    Adresse: address || property.city,
-    Quartier: property.neighborhood,
-    Description: property.description || undefined,
-    'Loyer mensuel': formatPrice(property.monthly_price),
-    'Charges mensuelles': formatPrice(property.service_charges),
-    'Dépôt de garantie': formatPrice(property.deposit_amount),
-    'Frais de visite': formatPrice(property.viewing_fee),
-    Surface: `${property.surface_m2} m²`,
-    Chambres: property.bedrooms,
-    'Salles de bain': property.bathrooms,
-    Pièces: property.rooms,
-    Étage: property.floor === null ? undefined : property.floor === 0 ? 'Rez-de-chaussée' : `${property.floor}e étage`,
-    'Nombre d’étages': property.floors_count,
-    Volume: property.volume_m3 === null ? undefined : `${property.volume_m3} m³`,
-    Contrat: property.contract_type,
-    Intérieur: property.interior_type,
-    Meublé: property.is_furnished ? 'Oui' : 'Non',
-    'État d’entretien': property.maintenance_condition,
-    Construction: property.construction_type,
-    'Année de construction': property.construction_year,
-    'Label énergétique': property.energy_label,
-    Ascenseur: property.has_elevator ? 'Oui' : 'Non',
-    Balcon: property.has_balcony ? 'Oui' : 'Non',
-    Terrasse: property.has_terrace ? 'Oui' : 'Non',
-    Parking: property.has_parking ? 'Oui' : 'Non',
-    Garage: property.has_garage ? 'Oui' : 'Non',
-    Jardin: property.has_garden ? 'Oui' : 'Non',
-    Équipements: amenityLabels.length > 0 ? amenityLabels.join(', ') : 'Aucun renseigné',
-    'Disponible à partir du': property.available_from
+    Vivienda: property.title,
+    'Enlace al anuncio': `${getSiteUrl()}/appartements/${property.slug}`,
+    Tipo: property.property_type,
+    Dirección: address || property.city,
+    Barrio: property.neighborhood,
+    Descripción: property.description || undefined,
+    'Alquiler mensual': formatPrice(property.monthly_price),
+    'Gastos mensuales': formatPrice(property.service_charges),
+    'Depósito de garantía': formatPrice(property.deposit_amount),
+    'Gastos de visita': formatPrice(property.viewing_fee),
+    Superficie: `${property.surface_m2} m²`,
+    Dormitorios: property.bedrooms,
+    'Baños': property.bathrooms,
+    Estancias: property.rooms,
+    Planta: property.floor === null ? undefined : property.floor === 0 ? 'Planta baja' : `Planta ${property.floor}`,
+    'Número de plantas': property.floors_count,
+    Volumen: property.volume_m3 === null ? undefined : `${property.volume_m3} m³`,
+    Contrato: property.contract_type,
+    Interior: property.interior_type,
+    Amueblado: property.is_furnished ? 'Sí' : 'No',
+    'Estado de mantenimiento': property.maintenance_condition,
+    Construcción: property.construction_type,
+    'Año de construcción': property.construction_year,
+    'Etiqueta energética': property.energy_label,
+    Ascensor: property.has_elevator ? 'Sí' : 'No',
+    Balcón: property.has_balcony ? 'Sí' : 'No',
+    Terraza: property.has_terrace ? 'Sí' : 'No',
+    Aparcamiento: property.has_parking ? 'Sí' : 'No',
+    Garaje: property.has_garage ? 'Sí' : 'No',
+    Jardín: property.has_garden ? 'Sí' : 'No',
+    Equipamiento: amenityLabels.length > 0 ? amenityLabels.join(', ') : 'Sin especificar',
+    'Disponible a partir del': property.available_from
       ? formatDate(property.available_from)
-      : 'Immédiatement',
-    'Durée minimale de location': property.minimum_stay_months
-      ? `${property.minimum_stay_months} mois`
+      : 'Inmediatamente',
+    'Duración mínima del alquiler': property.minimum_stay_months
+      ? `${property.minimum_stay_months} meses`
       : undefined,
   };
 }

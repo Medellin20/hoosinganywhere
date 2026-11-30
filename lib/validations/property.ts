@@ -9,37 +9,37 @@ function optionalNumber(schema: z.ZodNumber) {
 }
 
 export const propertySchema = z.object({
-  title: z.string().trim().min(5, 'Le titre doit contenir au moins 5 caractères.'),
+  title: z.string().trim().min(5, 'El título deberá contener al menos 5 caracteres.'),
   slug: z
     .string()
     .trim()
-    .min(5, 'Le slug doit contenir au moins 5 caractères.')
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Le slug ne doit contenir que des minuscules, chiffres et tirets.'),
+    .min(5, 'El slug debe contener al menos 5 caracteres.')
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'El slug solo debe contener minúsculas, cifras y guiones.'),
   propertyType: z.enum(['appartement', 'studio', 'maison', 'chambre', 'loft', 'duplex']),
 
   address: z.string().trim().optional().or(z.literal('')),
-  city: z.string().trim().min(2, 'Merci d’indiquer la ville du bien.'),
+  city: z.string().trim().min(2, 'Por favor, indique la ciudad del bien.'),
   postalCode: z.string().trim().optional().or(z.literal('')),
   neighborhood: z.string().trim().optional().or(z.literal('')),
-  latitude: optionalNumber(z.coerce.number().min(-90, 'La latitude doit être comprise entre −90 et 90.').max(90, 'La latitude doit être comprise entre −90 et 90.')),
-  longitude: optionalNumber(z.coerce.number().min(-180, 'La longitude doit être comprise entre −180 et 180.').max(180, 'La longitude doit être comprise entre −180 et 180.')),
+  latitude: optionalNumber(z.coerce.number().min(-90, 'La latitud debe estar comprendida entre los 90 y los 90.').max(90, 'La latitud debe estar comprendida entre los 90 y los 90.')),
+  longitude: optionalNumber(z.coerce.number().min(-180, 'La longitud debe ser de 180 a 180.').max(180, 'La longitud debe ser de 180 a 180.')),
 
-  monthlyPrice: z.coerce.number().positive('Le loyer mensuel doit être supérieur à 0.'),
-  serviceCharges: z.coerce.number().min(0, 'Saisissez une valeur positive ou nulle.').default(0),
-  depositAmount: z.coerce.number().min(0, 'Saisissez une valeur positive ou nulle.').default(0),
+  monthlyPrice: z.coerce.number().positive('El alquiler mensual debe ser superior a 0.'),
+  serviceCharges: z.coerce.number().min(0, 'Introduzca un valor positivo o cero.').default(0),
+  depositAmount: z.coerce.number().min(0, 'Introduzca un valor positivo o cero.').default(0),
 
-  surfaceM2: z.coerce.number().positive('La surface doit être positive.'),
-  bedrooms: z.coerce.number().int('Saisissez un nombre entier.').min(0, 'Saisissez une valeur positive ou nulle.'),
-  bathrooms: z.coerce.number().int('Saisissez un nombre entier.').min(0, 'Saisissez une valeur positive ou nulle.'),
-  rooms: optionalNumber(z.coerce.number().int('Saisissez un nombre entier.').min(0, 'Saisissez une valeur positive ou nulle.')),
-  floor: optionalNumber(z.coerce.number().int('Saisissez un nombre entier.')),
-  floorsCount: optionalNumber(z.coerce.number().int('Saisissez un nombre entier.').min(1, 'Saisissez une valeur supérieure ou égale à 1.')),
-  volumeM3: optionalNumber(z.coerce.number().positive('Saisissez une valeur strictement positive.')),
-  contractType: z.string().trim().min(2, 'Sélectionnez une valeur.'),
-  interiorType: z.string().trim().min(2, 'Sélectionnez une valeur.'),
-  maintenanceCondition: z.string().trim().min(2, 'Sélectionnez une valeur.'),
-  constructionType: z.string().trim().min(2, 'Sélectionnez une valeur.'),
-  constructionYear: optionalNumber(z.coerce.number().int('Saisissez un nombre entier.').min(1000, 'L’année doit être supérieure ou égale à 1000.').max(2200, 'L’année doit être inférieure ou égale à 2200.')),
+  surfaceM2: z.coerce.number().positive('La superficie debe ser positiva.'),
+  bedrooms: z.coerce.number().int('Introduzca un número entero.').min(0, 'Introduzca un valor positivo o cero.'),
+  bathrooms: z.coerce.number().int('Introduzca un número entero.').min(0, 'Introduzca un valor positivo o cero.'),
+  rooms: optionalNumber(z.coerce.number().int('Introduzca un número entero.').min(0, 'Introduzca un valor positivo o cero.')),
+  floor: optionalNumber(z.coerce.number().int('Introduzca un número entero.')),
+  floorsCount: optionalNumber(z.coerce.number().int('Introduzca un número entero.').min(1, 'Introduzca un valor igual o superior a 1.')),
+  volumeM3: optionalNumber(z.coerce.number().positive('Introduzca un valor estrictamente positivo.')),
+  contractType: z.string().trim().min(2, 'Seleccione un valor.'),
+  interiorType: z.string().trim().min(2, 'Seleccione un valor.'),
+  maintenanceCondition: z.string().trim().min(2, 'Seleccione un valor.'),
+  constructionType: z.string().trim().min(2, 'Seleccione un valor.'),
+  constructionYear: optionalNumber(z.coerce.number().int('Introduzca un número entero.').min(1000, 'El año será igual o superior a 1000.').max(2200, 'El año será inferior o igual a 2200.')),
   energyLabel: z.string().trim().optional().or(z.literal('')),
 
   hasElevator: z.boolean().default(false),
@@ -51,13 +51,13 @@ export const propertySchema = z.object({
   isFurnished: z.boolean().default(false),
 
   availableFrom: z.string().optional().or(z.literal('')),
-  minimumStayMonths: z.coerce.number().int('Saisissez un nombre entier.').min(1, 'Saisissez une valeur supérieure ou égale à 1.').default(12),
+  minimumStayMonths: z.coerce.number().int('Introduzca un número entero.').min(1, 'Introduzca un valor igual o superior a 1.').default(12),
 
   status: z.enum(['draft', 'available', 'reserved', 'rented', 'unavailable']),
   isPublished: z.boolean().default(false),
   isFeatured: z.boolean().default(false),
 
-  amenityIds: z.array(z.string().uuid('Identifiant d’équipement invalide.')).default([]),
+  amenityIds: z.array(z.string().uuid('ID de equipo inválido.')).default([]),
 });
 
 export type PropertyInput = z.infer<typeof propertySchema>;

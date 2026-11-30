@@ -4,52 +4,52 @@ import { FadeIn } from '@/components/ui/fade-in';
 
 export const metadata: Metadata = {
   title: 'FAQ',
-  description: 'Questions fréquentes sur les visites, réservations, garanties et remboursements chez Hoosing Anywhere.',
+  description: 'Preguntas frecuentes sobre visitas, reservas, garantías y reembolsos en ImmoSpain.',
 };
 
 const CATEGORIES = [
   {
-    title: 'Visites',
+    title: 'Visitas',
     items: [
       {
-        question: 'Comment demander une visite ?',
+        question: '¿Cómo pedir una visita?',
         answer:
-          'Depuis la fiche d’un logement, choisissez un créneau et envoyez votre demande de visite. Notre équipe vous contactera pour confirmer le rendez-vous.',
+          'Desde la ficha de la vivienda, elige un horario y envíe su solicitud de visita. Nuestro equipo se pondrá en contacto con usted para confirmar la cita.',
       },
       {
-        question: 'Dois-je payer pour envoyer une demande ?',
+        question: '¿Tengo que pagar para enviar una solicitud?',
         answer:
-          'Après l’envoi de votre demande, les coordonnées bancaires et votre référence de virement sont affichées. Les frais de visite sont à régler avant le rendez-vous et vous seront remboursés si l’intérieur du logement ne correspond pas à ce qui vous a été présenté.',
+          'Después del envío de su solicitud, se muestran los datos bancarios y su referencia de transferencia. Los gastos de visita se pagan antes de la cita y se le reembolsará si el interior del alojamiento no corresponde a lo que se le ha presentado.',
       },
       {
-        question: 'Puis-je modifier ma demande ?',
+        question: '¿Puedo modificar mi solicitud?',
         answer:
-          'Oui, contactez notre équipe via le formulaire de contact en indiquant votre référence ; nous vous proposerons la meilleure option disponible.',
+          'Sí, póngase en contacto con nuestro equipo a través del formulario de contacto indicando su referencia; le ofreceremos la mejor opción disponible.',
       },
     ],
   },
   {
-    title: 'Réservation',
+    title: 'Reserva',
     items: [
       {
-        question: 'Que se passe-t-il après l’envoi de ma demande de réservation ?',
+        question: '¿Qué pasa después de enviar mi solicitud de reserva?',
         answer:
-          'Notre équipe examine votre dossier (profession, revenus et durée souhaitée), vous communique sa décision et organise la suite.',
+          'Nuestro equipo examina su expediente (profesión, ingresos y duración deseada), le comunica su decisión y organiza la continuación.',
       },
       {
-        question: 'Quels documents dois-je fournir ?',
+        question: '¿Qué documentos tengo que entregar?',
         answer:
-          'Selon le logement, une pièce d’identité, un justificatif de revenus et une lettre de recommandation ou de garant peuvent être demandés lors de la finalisation de votre dossier.',
+          'Dependiendo de la vivienda, se puede solicitar un documento de identidad, una prueba de ingresos y una carta de recomendación o de garantía al finalizar su expediente.',
       },
     ],
   },
   {
-    title: 'Délais',
+    title: 'Plazos',
     items: [
       {
-        question: 'Sous quel délai recevrai-je une réponse à ma demande ?',
+        question: '¿En qué plazo recibiré una respuesta a mi solicitud?',
         answer:
-          'Nous répondons généralement aux demandes et réservations sous 48 heures ouvrées.',
+          'Por lo general, respondemos a las solicitudes y reservas en 48 horas laborables.',
       },
     ],
   },
@@ -59,12 +59,12 @@ export default function FaqPage() {
   return (
     <div className="container-app py-14 sm:py-20">
       <FadeIn>
-        <span className="text-eyebrow uppercase text-canal-600">Aide</span>
+        <span className="text-eyebrow uppercase text-canal-600">Ayuda</span>
         <h1 className="mt-2 text-display-sm font-extrabold text-ink-900 sm:text-display-md">
-          Questions fréquentes
+          Preguntas frecuentes
         </h1>
         <p className="mt-3 max-w-xl text-ink-500">
-          Tout ce qu’il faut savoir pour demander un logement ou réserver votre prochain séjour.
+          Todo lo que necesita saber para solicitar un alojamiento o reservar su próxima estancia.
         </p>
       </FadeIn>
 

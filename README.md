@@ -1,8 +1,10 @@
-# Hoosing Anywhere
+# ImmoSpain
+
+El idioma oficial de la plataforma es el español de España (es-ES).
 
 **Plateforme professionnelle de location d'appartements en Espagne.**
 
-Hoosing Anywhere est une application web complète permettant à une agence immobilière de publier des logements, gérer les demandes de visite, les réservations, les paiements de garantie et les remboursements — avec un espace client et un dashboard administrateur intégré.
+ImmoSpain est une application web complète permettant à une agence immobilière de publier des logements, gérer les demandes de visite, les réservations, les paiements de garantie et les remboursements — avec un espace client et un dashboard administrateur intégré.
 
 ---
 
@@ -281,4 +283,4 @@ npm start
 
 ## Licence
 
-Projet propriétaire — Hoosing Anywhere. Tous droits réservés.
+Projet propriétaire — ImmoSpain. Tous droits réservés.

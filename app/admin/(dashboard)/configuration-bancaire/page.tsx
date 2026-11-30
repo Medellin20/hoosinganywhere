@@ -4,7 +4,7 @@ import { getBankSettings } from '@/lib/data/bank';
 import { BankSettingsForm } from '@/components/admin/bank-settings-form';
 import { formatDateTime } from '@/lib/utils/format';
 
-export const metadata: Metadata = { title: 'Configuration bancaire' };
+export const metadata: Metadata = { title: 'Configuración bancaria' };
 export const dynamic = 'force-dynamic';
 
 export default async function AdminBankSettingsPage() {
@@ -13,14 +13,14 @@ export default async function AdminBankSettingsPage() {
   if (!settings) {
     return (
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-900">Configuration bancaire</h1>
+        <h1 className="text-2xl font-extrabold text-ink-900">Configuración bancaria</h1>
         <div className="mt-6 flex items-start gap-3 rounded-2xl border border-brick-200 bg-brick-50 p-5 text-sm text-brick-700">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
-            <p className="font-semibold">Configuration introuvable</p>
+            <p className="font-semibold">Preferencias no encontradas</p>
             <p className="mt-1 text-brick-600">
-              La table <code>bank_settings</code> ne contient aucune ligne. Exécutez le script
-              <code>supabase/schema.sql</code> puis <code>supabase/seed.sql</code> dans l’éditeur SQL de votre projet Supabase.
+              La mesa <code>bank_settings</code> no contiene ninguna línea. Ejecute el script
+              <code>supabase/schema.sql</code> y después <code>supabase/seed.sql</code> en el editor SQL de su proyecto Supabase.
             </p>
           </div>
         </div>
@@ -33,14 +33,13 @@ export default async function AdminBankSettingsPage() {
       <div className="mb-6">
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-ink-900">
           <Landmark className="h-6 w-6 text-canal-600" />
-          Configuration bancaire
+          Configuración bancaria
         </h1>
         <p className="mt-1 text-sm text-ink-500">
-          Ces coordonnées sont affichées au client lorsqu’il doit effectuer un virement de garantie.
-          Elles sont stockées dans Supabase et ne sont jamais codées en dur dans l’application.
+          Estos datos se muestran al cliente cuando el cliente tiene que realizar una transferencia de garantía. Se almacenan en Supabase y nunca se codifican en duro en la aplicación.
         </p>
         <p className="mt-1 text-xs text-ink-400">
-          Dernière modification : {formatDateTime(settings.updated_at)}
+          Último cambio: {formatDateTime(settings.updated_at)}
         </p>
       </div>
 

@@ -10,8 +10,8 @@ export function PropertyGrid({ properties }: { properties: PropertyWithRelations
     return (
       <EmptyState
         icon={<SearchX className="h-10 w-10" />}
-        title="Aucun bien ne correspond à votre recherche"
-        description="Essayez d’élargir vos critères : catégorie, budget, destination ou nombre de chambres."
+        title="Ninguna vivienda coincide con tu búsqueda"
+        description="Intente ampliar sus criterios: categoría, presupuesto, destino o número de habitaciones."
       />
     );
   }
@@ -28,7 +28,7 @@ export function PropertyGrid({ properties }: { properties: PropertyWithRelations
     }, new Map<string, PropertyWithRelations[]>())
   ).sort(([cityA], [cityB]) =>
     (cityOrder.get(cityA) ?? Number.MAX_SAFE_INTEGER) -
-      (cityOrder.get(cityB) ?? Number.MAX_SAFE_INTEGER) || cityA.localeCompare(cityB)
+      (cityOrder.get(cityB) ?? Number.MAX_SAFE_INTEGER) || cityA.localeCompare(cityB, 'es-ES')
   );
 
   return (
@@ -44,7 +44,7 @@ export function PropertyGrid({ properties }: { properties: PropertyWithRelations
               {city}
             </h2>
             <span className="text-sm text-ink-400">
-              {cityProperties.length} logement{cityProperties.length > 1 ? 's' : ''}
+              {cityProperties.length} vivienda{cityProperties.length > 1 ? 's' : ''}
             </span>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

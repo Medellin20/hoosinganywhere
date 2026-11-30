@@ -2,7 +2,7 @@ import 'server-only';
 import Stripe from 'stripe';
 
 // -----------------------------------------------------------------------------
-// Abstraction de paiement — Hoosing Anywhere
+// Abstraction de paiement — ImmoSpain
 //
 // Aujourd'hui : Stripe Checkout (carte + iDEAL) pour les FRAIS DE VISITE.
 // La garantie/dépôt de location reste réglée par virement bancaire classique
@@ -31,7 +31,7 @@ function getStripeClient(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
     throw new Error(
-      'STRIPE_SECRET_KEY manquant. Ajoutez votre clé secrète Stripe dans .env.local pour activer le paiement des frais de visite.'
+      'Falta STRIPE_SECRET_KEY. Añade la clave secreta de Stripe en .env.local para habilitar el pago de los gastos de visita.'
     );
   }
   return new Stripe(key, { apiVersion: '2024-06-20' });
@@ -52,7 +52,7 @@ export const stripeProvider: PaymentProvider = {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
-      locale: 'fr',
+      locale: 'es',
       payment_method_types: ['card', 'ideal'],
       customer_email: customerEmail,
       line_items: [
@@ -62,7 +62,7 @@ export const stripeProvider: PaymentProvider = {
             unit_amount: Math.round(amount * 100),
             product_data: {
               name: description,
-              description: `Référence : ${reference}`,
+              description: `Referencia: ${reference}`,
             },
           },
           quantity: 1,
@@ -74,7 +74,7 @@ export const stripeProvider: PaymentProvider = {
     });
 
     if (!session.url) {
-      throw new Error('Stripe n’a pas renvoyé d’URL de paiement.');
+      throw new Error('Stripe no ha devuelto una URL de pago.');
     }
 
     return { url: session.url, sessionId: session.id };

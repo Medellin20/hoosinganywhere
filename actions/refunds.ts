@@ -20,7 +20,7 @@ export async function requestGuaranteeRefund(input: RefundRequestInput): Promise
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Merci de confirmer votre demande de remboursement.',
+      message: 'Por favor, confirme su solicitud de reembolso.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -34,13 +34,13 @@ export async function requestGuaranteeRefund(input: RefundRequestInput): Promise
     .maybeSingle();
 
   if (fetchError || !guarantee) {
-    return { success: false, message: 'Dossier de garantie introuvable.' };
+    return { success: false, message: 'No se ha encontrado el archivo de garantía.' };
   }
 
   if (!['payment_received', 'payment_declared', 'reservation_confirmed'].includes(guarantee.status)) {
     return {
       success: false,
-      message: 'Une demande de remboursement ne peut être faite que pour une garantie versée.',
+      message: 'Una solicitud de reembolso sólo podrá hacerse por una garantía pagada.',
     };
   }
 
@@ -62,7 +62,7 @@ export async function requestGuaranteeRefund(input: RefundRequestInput): Promise
     .single();
 
   if (insertError || !refund) {
-    return { success: false, message: 'Une erreur est survenue, merci de réessayer.' };
+    return { success: false, message: 'Ha ocurrido un error, gracias por intentarlo de nuevo.' };
   }
 
   await supabase
@@ -82,6 +82,6 @@ export async function requestGuaranteeRefund(input: RefundRequestInput): Promise
 
   return {
     success: true,
-    message: `Votre demande de remboursement (${reference}) a été transmise à notre équipe.`,
+    message: `Su solicitud de reembolso (${reference}) ha sido transmitido a nuestro equipo.`,
   };
 }

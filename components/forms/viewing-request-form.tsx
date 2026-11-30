@@ -31,8 +31,8 @@ import { formatContactPhoneInput } from '@/lib/utils/phone';
 import { formatPrice } from '@/lib/utils/format';
 
 const STEPS = [
-  'Date et coordonnées',
-  'Récapitulatif et paiement',
+  'Fecha y datos de contacto',
+  'Resumen y pago',
 ] as const;
 
 export function ViewingRequestForm({
@@ -181,7 +181,7 @@ React.useEffect(() => {
         const result = await createViewingRequest({ ...getValues() }, propertySlug);
 
         if (!result.success || !result.data) {
-          toast.error(result.message || 'La demande n’a pas pu être envoyée.');
+          toast.error(result.message || 'La solicitud no pudo ser enviada.');
           return;
         }
 
@@ -266,14 +266,14 @@ React.useEffect(() => {
               <CalendarClock className="h-5 w-5 text-canal-600" />
 
               <h3 className="font-bold">
-                Choisissez une date et un créneau</h3>
+                Elige una fecha y una hora</h3>
             </div>
 
             {/* DATE */}
 
             <div>
               <Label htmlFor="requestedDate">
-                Date souhaitée</Label>
+                Fecha deseada</Label>
 
               <Input
                 id="requestedDate"
@@ -291,14 +291,14 @@ React.useEffect(() => {
 
             <div>
               <Label htmlFor="requestedTimeSlot">
-                Créneau horaire</Label>
+                Franja horaria</Label>
 
               <Select
                 id="requestedTimeSlot"
                 {...register('requestedTimeSlot')}
               >
                 <option value="">
-                  Sélectionnez un créneau</option>
+                  Selecciona un horario</option>
 
                 {TIME_SLOTS.map((slot) => (
                   <option
@@ -329,7 +329,7 @@ React.useEffect(() => {
               <User className="h-5 w-5 text-canal-600" />
 
               <h3 className="font-bold">
-                Vos coordonnées</h3>
+                Sus datos de contacto</h3>
             </div>
 
             {/* PRÉNOM + NOM */}
@@ -337,7 +337,7 @@ React.useEffect(() => {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <Label htmlFor="firstName">
-                  Prénom</Label>
+                  Nombre</Label>
 
                 <Input
                   id="firstName"
@@ -352,7 +352,7 @@ React.useEffect(() => {
 
               <div>
                 <Label htmlFor="lastName">
-                  Nom</Label>
+                  Apellidos</Label>
 
                 <Input
                   id="lastName"
@@ -388,7 +388,7 @@ React.useEffect(() => {
 
             <div>
               <Label htmlFor="phone">
-                Téléphone</Label>
+                Teléfono</Label>
 
               <Input
                 id="phone"
@@ -432,31 +432,31 @@ React.useEffect(() => {
               <FileCheck2 className="h-5 w-5 text-canal-600" />
 
               <h3 className="font-bold">
-                Récapitulatif de votre demande</h3>
+                Resumen de su solicitud</h3>
             </div>
 
             <div className="space-y-2 rounded-xl border border-ink-100 bg-sand-100/60 p-4 text-sm">
               <Row
-                label="Logement"
+                label="Vivienda"
                 value={propertyTitle}
               />
 
               <Row
-                label="Date"
+                label="Fecha"
                 value={
                   values.requestedDate || '—'
                 }
               />
 
               <Row
-                label="Créneau"
+                label="Horario"
                 value={
                   values.requestedTimeSlot || '—'
                 }
               />
 
               <Row
-                label="Nom"
+                label="Nombre"
                 value={
                   `${values.firstName || ''} ${
                     values.lastName || ''
@@ -472,7 +472,7 @@ React.useEffect(() => {
               />
 
               <Row
-                label="Téléphone"
+                label="Teléfono"
                 value={
                   values.phone || '—'
                 }
@@ -480,7 +480,7 @@ React.useEffect(() => {
             </div>
 
             <p className="rounded-xl bg-canal-50 p-4 text-sm leading-relaxed text-ink-600">
-              Les frais de visite de {formatPrice(viewingFee)} doivent être réglés avant la visite. Ils sont intégralement remboursés si le logement ne vous convient pas après la visite.
+              Gastos de visita de {formatPrice(viewingFee)} deben ser pagados antes de la visita. Se reembolsan íntegramente si el alojamiento no le conviene después de la visita.
             </p>
           </div>
         )}
@@ -504,7 +504,7 @@ React.useEffect(() => {
           >
             <ArrowLeft className="h-4 w-4" />
 
-            Retour
+            Volver
           </Button>
 
           {/* CONTINUER */}
@@ -518,7 +518,7 @@ React.useEffect(() => {
             disabled={isSending}
             className="w-full sm:w-auto"
           >
-            Continuer
+            Continuar
               <ArrowRight className="h-4 w-4" />
           </Button>
 

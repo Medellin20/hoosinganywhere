@@ -12,7 +12,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { PROPERTY_STATUS_LABELS } from '@/lib/utils/constants';
 import { formatPrice } from '@/lib/utils/format';
 
-export const metadata: Metadata = { title: 'Tous les biens' };
+export const metadata: Metadata = { title: 'Todas las viviendas' };
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 export const fetchCache = 'force-no-store';
@@ -36,29 +36,29 @@ export default async function AdminPropertiesPage({
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-900">Tous les biens</h1>
-          <p className="mt-1 text-sm text-ink-500">{total} logement(s) au total.</p>
+          <h1 className="text-2xl font-extrabold text-ink-900">Todas las viviendas</h1>
+          <p className="mt-1 text-sm text-ink-500">{total} viviendas en total.</p>
           {status && (
             <p className="mt-2 text-sm text-ink-600">
               {PROPERTY_STATUS_LABELS[status].label}
               {' · '}
-              <Link href="/admin/appartements" className="underline hover:text-ink-900">Tous les appartements</Link>
+              <Link href="/admin/appartements" className="underline hover:text-ink-900">Todos los apartamentos</Link>
             </p>
           )}
         </div>
         <Link href="/admin/appartements/nouveau" className="w-full sm:w-auto">
           <Button className="w-full sm:w-auto">
             <PlusCircle className="h-4 w-4" />
-            Nouvel appartement
+            Nuevo apartamento
           </Button>
         </Link>
       </div>
 
       <PropertySearch search={searchParams.search ?? ''} status={status} />
 
-      <div aria-live="polite" aria-atomic="true" className="sr-only">{total} appartement(s) trouvé(s)</div>
+      <div aria-live="polite" aria-atomic="true" className="sr-only">{total} apartamentos encontrados</div>
       {properties.length === 0 ? (
-        <EmptyState title="Aucun appartement trouvé." />
+        <EmptyState title="No se encontró ningún apartamento." />
       ) : (
         <>
           {/* Vue tableau — desktop */}
@@ -66,11 +66,11 @@ export default async function AdminPropertiesPage({
             <table className="w-full text-sm">
               <thead className="border-b border-ink-100 bg-sand-100/50 text-left text-xs font-semibold uppercase tracking-wide text-ink-400">
                 <tr>
-                  <th className="px-4 py-3">Bien</th>
-                  <th className="px-4 py-3">Ville</th>
-                  <th className="px-4 py-3">Tarif</th>
-                  <th className="px-4 py-3">Publication</th>
-                  <th className="px-4 py-3">Actions</th>
+                  <th className="px-4 py-3">Bueno</th>
+                  <th className="px-4 py-3">Ciudad</th>
+                  <th className="px-4 py-3">Tarifa</th>
+                  <th className="px-4 py-3">Publicación</th>
+                  <th className="px-4 py-3">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
@@ -100,7 +100,7 @@ export default async function AdminPropertiesPage({
                       <td className="px-4 py-3 font-medium text-ink-800">{formatPrice(property.monthly_price)}</td>
                       <td className="px-4 py-3">
                         <Badge variant={property.is_published ? 'available' : 'default'}>
-                          {property.is_published ? 'Publié' : 'Brouillon'}
+                          {property.is_published ? 'Publicado' : 'Borrador'}
                         </Badge>
                       </td>
                       <td className="px-4 py-3">
@@ -131,7 +131,7 @@ export default async function AdminPropertiesPage({
                       <p className="mt-0.5 text-sm font-medium text-ink-700">{formatPrice(property.monthly_price)}</p>
                     </div>
                     <Badge className="shrink-0" variant={property.is_published ? 'available' : 'default'}>
-                      {property.is_published ? 'Publié' : 'Brouillon'}
+                      {property.is_published ? 'Publicado' : 'Borrador'}
                     </Badge>
                   </div>
                   <div className="mt-3 border-t border-ink-100 pt-3">

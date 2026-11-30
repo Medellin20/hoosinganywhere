@@ -108,7 +108,7 @@ export async function createProperty(input: PropertyInput): Promise<ActionResult
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Merci de corriger les champs indiqués.',
+      message: 'Por favor, corrija los campos indicados.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -124,8 +124,8 @@ export async function createProperty(input: PropertyInput): Promise<ActionResult
   if (existingSlug) {
     return {
       success: false,
-      message: 'Ce slug est déjà utilisé par un autre logement.',
-      fieldErrors: { slug: ['Ce slug est déjà utilisé.'] },
+      message: 'Este identificador de URL ya lo utiliza otra vivienda.',
+      fieldErrors: { slug: ['Este identificador de URL ya está en uso.'] },
     };
   }
 
@@ -137,14 +137,14 @@ export async function createProperty(input: PropertyInput): Promise<ActionResult
     .single();
 
   if (error || !property) {
-    return { success: false, message: 'Une erreur est survenue lors de l’ajout du logement.' };
+    return { success: false, message: 'Se ha producido un error al añadir la vivienda.' };
   }
 
   await syncAmenities(property.id, parsed.data.amenityIds);
   await logAdminAction({ action: 'property.create', entityType: 'property', entityId: property.id });
   revalidateStatusViews();
 
-  return { success: true, message: 'Appartement ajouté avec succès.', data: { id: property.id } };
+  return { success: true, message: 'Apartamento añadido con éxito.', data: { id: property.id } };
 }
 
 export async function updateProperty(id: string, input: PropertyInput): Promise<ActionResult> {
@@ -152,7 +152,7 @@ export async function updateProperty(id: string, input: PropertyInput): Promise<
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Merci de corriger les champs indiqués.',
+      message: 'Por favor, corrija los campos indicados.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -169,8 +169,8 @@ export async function updateProperty(id: string, input: PropertyInput): Promise<
   if (existingSlug) {
     return {
       success: false,
-      message: 'Ce slug est déjà utilisé par un autre logement.',
-      fieldErrors: { slug: ['Ce slug est déjà utilisé.'] },
+      message: 'Este identificador de URL ya lo utiliza otra vivienda.',
+      fieldErrors: { slug: ['Este identificador de URL ya está en uso.'] },
     };
   }
 
@@ -181,14 +181,14 @@ export async function updateProperty(id: string, input: PropertyInput): Promise<
     .eq('id', id);
 
   if (error) {
-    return { success: false, message: 'Impossible de modifier ce logement. Vérifiez qu’il existe encore et que la base est accessible.' };
+    return { success: false, message: 'No se puede modificar este alojamiento. Compruebe que todavía existe y que la base es accesible.' };
   }
 
   await syncAmenities(id, parsed.data.amenityIds);
   await logAdminAction({ action: 'property.update', entityType: 'property', entityId: id });
   revalidateStatusViews();
 
-  return { success: true, message: 'Appartement mis à jour avec succès.' };
+  return { success: true, message: 'Apartamento actualizado con éxito.' };
 }
 
 /** Régénère les descriptions des appartements actuellement publics et disponibles. */
@@ -201,7 +201,7 @@ export async function regenerateAvailablePropertyDescriptions(): Promise<ActionR
     .eq('status', 'available');
 
   if (error) {
-    return { success: false, message: 'Impossible de charger les logements disponibles.' };
+    return { success: false, message: 'No se pueden cargar los alojamientos disponibles.' };
   }
 
   const results = await Promise.all((data ?? []).map(async (property: any) => {
@@ -217,11 +217,11 @@ export async function regenerateAvailablePropertyDescriptions(): Promise<ActionR
   const failures = results.filter(Boolean).length;
 
   if (failures > 0) {
-    return { success: false, message: `${failures} description(s) n’ont pas pu être générées.` };
+    return { success: false, message: `${failures} descripción (s) no pudieron generarse.` };
   }
 
   revalidateStatusViews();
-  return { success: true, message: `${data?.length ?? 0} description(s) générée(s).`, data: { updated: data?.length ?? 0 } };
+  return { success: true, message: `${data?.length ?? 0} descripción (s) generada (s).`, data: { updated: data?.length ?? 0 } };
 }
 
 export async function deleteProperty(id: string): Promise<ActionResult> {
@@ -229,13 +229,13 @@ export async function deleteProperty(id: string): Promise<ActionResult> {
 
   const { error } = await supabase.from('properties').delete().eq('id', id);
   if (error) {
-    return { success: false, message: 'Impossible de supprimer ce logement. Vérifiez qu’il existe encore et qu’aucun dossier ne bloque sa suppression.' };
+    return { success: false, message: 'No se puede eliminar este alojamiento. Compruebe que todavía existe y que ninguna carpeta bloquea su eliminación.' };
   }
 
   await logAdminAction({ action: 'property.delete', entityType: 'property', entityId: id });
   revalidateStatusViews();
 
-  return { success: true, message: 'Appartement supprimé.' };
+  return { success: true, message: 'Apartamento borrado.' };
 }
 
 export async function updatePropertyStatus(id: string, status: PropertyStatus): Promise<ActionResult> {
@@ -243,13 +243,13 @@ export async function updatePropertyStatus(id: string, status: PropertyStatus): 
   const { data, error } = await supabase.from('properties').update({ status }).eq('id', id).select('slug').single();
 
   if (error) {
-    return { success: false, message: 'Impossible de mettre à jour le statut.' };
+    return { success: false, message: 'No se puede actualizar el estado.' };
   }
 
   await logAdminAction({ action: 'property.status_change', entityType: 'property', entityId: id, details: { status } });
   revalidateStatusViews();
 
-  return { success: true, message: 'Statut mis à jour.' };
+  return { success: true, message: 'Situación actualizada.' };
 }
 
 export async function togglePropertyPublish(id: string, isPublished: boolean): Promise<ActionResult> {
@@ -262,7 +262,7 @@ export async function togglePropertyPublish(id: string, isPublished: boolean): P
     .single();
 
   if (error) {
-    return { success: false, message: 'Impossible de mettre à jour la publication.' };
+    return { success: false, message: 'No se pudo actualizar la publicación.' };
   }
 
   await logAdminAction({
@@ -272,5 +272,5 @@ export async function togglePropertyPublish(id: string, isPublished: boolean): P
   });
   revalidateStatusViews();
 
-  return { success: true, message: isPublished ? 'Logement publié.' : 'Logement dépublié.' };
+  return { success: true, message: isPublished ? 'Anuncio publicado.' : 'Anuncio retirado.' };
 }

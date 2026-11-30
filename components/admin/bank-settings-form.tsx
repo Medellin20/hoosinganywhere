@@ -50,7 +50,7 @@ export function BankSettingsForm({ settings }: { settings: BankSettings }) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <Label htmlFor="beneficiaryName">Nom du bénéficiaire</Label>
+          <Label htmlFor="beneficiaryName">Nombre del beneficiario</Label>
           <Input id="beneficiaryName" {...register('beneficiaryName')} />
           <FieldError message={errors.beneficiaryName?.message} />
         </div>
@@ -65,26 +65,26 @@ export function BankSettingsForm({ settings }: { settings: BankSettings }) {
           <FieldError message={errors.bic?.message} />
         </div>
         <div>
-          <Label htmlFor="bankName">Nom de la banque</Label>
+          <Label htmlFor="bankName">Nombre del banco</Label>
           <Input id="bankName" {...register('bankName')} />
           <FieldError message={errors.bankName?.message} />
         </div>
         <div>
-          <Label htmlFor="defaultDepositAmount">Montant par défaut de la garantie (€)</Label>
+          <Label htmlFor="defaultDepositAmount">Importe por defecto de la garantía (€)</Label>
           <Input id="defaultDepositAmount" type="number" step="1" {...register('defaultDepositAmount')} />
           <FieldError message={errors.defaultDepositAmount?.message} />
         </div>
       </div>
 
       <div>
-        <Label htmlFor="paymentInstructions">Instructions de paiement (affichées au client)</Label>
+        <Label htmlFor="paymentInstructions">Instrucciones de pago (asignadas al cliente)</Label>
         <Textarea id="paymentInstructions" rows={4} {...register('paymentInstructions')} />
         <FieldError message={errors.paymentInstructions?.message} />
       </div>
 
       <Button type="submit" isLoading={isPending}>
         <Save className="h-4 w-4" />
-        Enregistrer
+        Guardar
       </Button>
     </form>
   );

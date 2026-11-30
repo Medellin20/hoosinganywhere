@@ -4,18 +4,18 @@ import { Facebook, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import { getSiteSettings } from '@/lib/data/site-settings';
 
 const COLUMN_LINKS = [
-  { href: '/', label: 'Accueil' },
-  { href: '/appartements', label: 'Nos biens' },
-  { href: '/comment-ca-marche', label: 'Comment ça marche' },
-  { href: '/a-propos', label: 'À propos' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/', label: 'Inicio' },
+  { href: '/appartements', label: 'Nuestras viviendas' },
+  { href: '/comment-ca-marche', label: 'Cómo funciona' },
+  { href: '/a-propos', label: 'Quiénes somos' },
+  { href: '/contact', label: 'Contacto' },
   { href: '/faq', label: 'FAQ' },
 ];
 
 const LEGAL_LINKS = [
-  { href: '/mentions-legales', label: 'Mentions légales' },
-  { href: '/confidentialite', label: 'Confidentialité' },
-  { href: '/conditions-generales', label: 'Conditions générales' },
+  { href: '/mentions-legales', label: 'Aviso legal' },
+  { href: '/confidentialite', label: 'Confidencialidad' },
+  { href: '/conditions-generales', label: 'Condiciones generales' },
 ];
 
 export async function Footer() {
@@ -32,7 +32,7 @@ export async function Footer() {
             <BrandLogo className="w-44" />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-800">
-            Votre agence de location d’appartements en Espagne, de la recherche à l’emménagement.
+            Tu agencia de alquiler de apartamentos en España. Te acompañamos desde la búsqueda hasta la mudanza.
           </p>
           <div className="mt-5 flex items-center gap-3">
             <a
@@ -60,7 +60,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-eyebrow uppercase text-ink-700">Navigation</h3>
+          <h3 className="text-eyebrow uppercase text-ink-700">Navegación</h3>
           <ul className="mt-4 space-y-2.5">
             {COLUMN_LINKS.map((link) => (
               <li key={link.href}>
@@ -73,7 +73,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-eyebrow uppercase text-ink-700">Informations légales</h3>
+          <h3 className="text-eyebrow uppercase text-ink-700">Información legal</h3>
           <ul className="mt-4 space-y-2.5">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
@@ -86,7 +86,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-eyebrow uppercase text-ink-700">Contact</h3>
+          <h3 className="text-eyebrow uppercase text-ink-700">Contacto</h3>
           <ul className="mt-4 space-y-3">
             <li>
               <a
@@ -112,8 +112,8 @@ export async function Footer() {
 
       <div className="border-t border-ink-200">
         <div className="container-app flex flex-col items-center justify-between gap-3 py-5 text-xs text-ink-700 sm:flex-row">
-          <p>© {year} Hoosing Anywhere. Tous droits réservés.</p>
-          <p>Location d’appartements en Espagne</p>
+          <p>© {year} ImmoSpain. Todos los derechos reservados.</p>
+          <p>Alquiler de apartamentos en España</p>
         </div>
       </div>
     </footer>

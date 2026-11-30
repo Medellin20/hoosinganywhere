@@ -1,5 +1,5 @@
 -- =============================================================================
--- HOOSING ANYWHERE — CATALOGUE DES ÉQUIPEMENTS
+-- ImmoSpain — CATALOGUE DES ÉQUIPEMENTS
 -- À exécuter après schema.sql et rls_policies.sql
 -- Utilise la service role (SQL Editor Supabase l'exécute déjà avec les
 -- droits nécessaires, RLS n'entre pas en jeu ici).

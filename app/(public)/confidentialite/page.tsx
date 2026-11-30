@@ -1,35 +1,34 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/shared/legal-page';
 
-export const metadata: Metadata = { title: 'Politique de confidentialité' };
+export const metadata: Metadata = { title: 'Política de privacidad' };
 
 export default function ConfidentialitePage() {
   return (
-    <LegalPage title="Politique de confidentialité" updatedAt="21 août 2026">
-      <h2>Données collectées</h2>
+    <LegalPage title="Política de privacidad" updatedAt="21 août 2026">
+      <h2>Datos recogidos</h2>
       <p>
-        Dans le cadre de vos demandes de visite, de réservation ou de contact, nous collectons votre nom, votre prénom, votre adresse e-mail, votre numéro de téléphone et, le cas échéant, votre profession, votre revenu mensuel estimé et les informations complémentaires que vous nous communiquez.
+        En el marco de sus solicitudes de visita, reserva o contacto, recopilamos su nombre, apellidos, dirección de correo electrónico, número de teléfono y, en su caso, su profesión, ingresos mensuales estimados y la información adicional que nos comunica.
       </p>
 
-      <h2>Finalités du traitement</h2>
+      <h2>Finalidades del tratamiento</h2>
       <p>
-        Ces données servent uniquement à traiter vos demandes de visite et de réservation, à suivre votre dossier de location et à vous contacter à ce sujet.
+        Estos datos se utilizan únicamente para procesar sus solicitudes de visita y reserva, para seguir su registro de alquiler y para ponerse en contacto con usted al respecto.
       </p>
 
-      <h2>Conservation des données</h2>
+      <h2>Conservación de datos</h2>
       <p>
-        Vos données sont conservées pendant la durée nécessaire au traitement de votre dossier, puis archivées conformément aux obligations légales applicables.
+        Sus datos se conservarán durante el tiempo necesario para procesar su expediente y se archivarán de acuerdo con las obligaciones legales aplicables.
       </p>
 
-      <h2>Vos droits</h2>
+      <h2>Sus derechos</h2>
       <p>
-        En vertu du Règlement général sur la protection des données (RGPD), vous disposez de droits d’accès, de rectification et d’effacement. Pour les exercer, écrivez à
-        contacts@realestatenl.agency.
+        En virtud del Reglamento General de Protección de Datos (RGPD), usted dispone de derechos de acceso, rectificación y supresión. Para ejercerlos, escriba a contacts@realestatenl.agency.
       </p>
 
       <h2>Cookies</h2>
       <p>
-        Le site enregistre vos favoris dans le stockage local de votre navigateur. Il n’utilise aucun cookie de suivi publicitaire.
+        El sitio guarda sus favoritos en el almacenamiento local de su navegador. No utiliza cookie de seguimiento publicitario.
       </p>
     </LegalPage>
   );

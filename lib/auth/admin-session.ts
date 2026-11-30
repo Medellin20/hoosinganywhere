@@ -12,7 +12,7 @@ function getSecret(): string {
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!secret || secret.length < 16) {
     throw new Error(
-      'ADMIN_SESSION_SECRET manquant ou trop court. Définissez une chaîne aléatoire d’au moins 16 caractères dans .env.local.'
+      'Falta ADMIN_SESSION_SECRET o su valor es demasiado corto. Configura una cadena aleatoria de al menos 16 caracteres en .env.local.'
     );
   }
   return secret;

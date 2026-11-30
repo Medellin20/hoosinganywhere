@@ -1,8 +1,8 @@
 {
-  "name": "hoosing-anywhere",
+  "name": "immospain",
   "version": "1.0.0",
   "private": true,
-  "description": "Hoosing Anywhere — plateforme de location d'appartements en Espagne",
+  "description": "ImmoSpain — plataforma de alquiler de apartamentos en España",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -4,11 +4,11 @@ import { contactPhoneSchema } from './phone';
 export const viewingRequestSchema = z.object({
   propertyId: z
     .string()
-    .uuid('Identifiant de logement invalide.'),
+    .uuid('Identificador de vivienda no válido.'),
 
   requestedDate: z
     .string()
-    .min(1, 'Merci de choisir une date.')
+    .min(1, 'Selecciona una fecha.')
     .refine(
       (value) => {
         const today = new Date();
@@ -20,28 +20,28 @@ export const viewingRequestSchema = z.object({
         return selectedDate >= today;
       },
       {
-        message: 'La date doit être aujourd’hui ou dans le futur.',
+        message: 'La fecha debe ser hoy o en el futuro.',
       }
     ),
 
   requestedTimeSlot: z
     .string()
-    .min(1, 'Merci de choisir un créneau horaire.'),
+    .min(1, 'Selecciona un horario.'),
 
   firstName: z
     .string()
     .trim()
-    .min(2, 'Le prénom doit contenir au moins 2 caractères.'),
+    .min(2, 'El nombre debe tener al menos 2 caracteres.'),
 
   lastName: z
     .string()
     .trim()
-    .min(2, 'Le nom doit contenir au moins 2 caractères.'),
+    .min(2, 'Los apellidos deben tener al menos 2 caracteres.'),
 
   email: z
     .string()
     .trim()
-    .email('Adresse e-mail invalide.'),
+    .email('Correo electrónico inválido.'),
 
   phone: contactPhoneSchema,
 });

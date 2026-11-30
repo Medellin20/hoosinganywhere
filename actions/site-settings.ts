@@ -11,7 +11,7 @@ export async function updateSiteSettings(input: SiteSettingsInput): Promise<Acti
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Corrigez les paramètres signalés.',
+      message: 'Corregir la configuración indicada.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -29,7 +29,7 @@ export async function updateSiteSettings(input: SiteSettingsInput): Promise<Acti
 
   if (error) {
     console.error('SITE SETTINGS UPDATE ERROR:', error);
-    return { success: false, message: 'Les paramètres du site n’ont pas pu être enregistrés.' };
+    return { success: false, message: 'No se pudo guardar la configuración del sitio.' };
   }
 
   await logAdminAction({ action: 'site_settings.update' });
@@ -39,5 +39,5 @@ export async function updateSiteSettings(input: SiteSettingsInput): Promise<Acti
   revalidatePath('/appartements/[slug]/reserver/confirmation', 'page');
   revalidatePath('/appartements/[slug]/visite/confirmation', 'page');
   revalidatePath('/appartements/[slug]/visite', 'page');
-  return { success: true, message: 'Les paramètres du site ont été enregistrés.' };
+  return { success: true, message: 'Se han registrado los parámetros del sitio.' };
 }

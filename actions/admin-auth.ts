@@ -37,13 +37,13 @@ export async function loginAdmin(_prevState: AdminLoginState, formData: FormData
   if (!rateLimit.allowed) {
     return {
       success: false,
-      message: `Trop de tentatives. Réessayez dans ${Math.ceil((rateLimit.retryAfterSeconds ?? 60) / 60)} minute(s).`,
+      message: `Demasiadas tentativas. ${Math.ceil((rateLimit.retryAfterSeconds ?? 60) / 60)} minutos.`,
     };
   }
 
   const parsed = adminLoginSchema.safeParse({ password: formData.get('password') });
   if (!parsed.success) {
-    return { success: false, message: 'Merci de saisir le mot de passe.' };
+    return { success: false, message: 'Gracias por introducir la contraseña.' };
   }
 
   const expectedPassword = process.env.ADMIN_PASSWORD;
@@ -58,7 +58,7 @@ export async function loginAdmin(_prevState: AdminLoginState, formData: FormData
 
   if (!isValid) {
     registerFailedAttempt(clientKey);
-    return { success: false, message: 'Mot de passe incorrect.' };
+    return { success: false, message: 'Contraseña incorrecta.' };
   }
 
   clearRateLimit(clientKey);

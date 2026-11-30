@@ -1,28 +1,28 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/shared/legal-page';
 
-export const metadata: Metadata = { title: 'Mentions légales' };
+export const metadata: Metadata = { title: 'Aviso legal' };
 
 export default function MentionsLegalesPage() {
   return (
-    <LegalPage title="Mentions légales" updatedAt="7 septembre 2026">
-      <h2>Éditeur du site</h2>
-      <p>Hoosing Anywhere propose des services de location d’appartements en Espagne.</p>
+    <LegalPage title="Aviso legal" updatedAt="7 septembre 2026">
+      <h2>Editor del sitio</h2>
+      <p>ImmoSpain ofrece servicios de alquiler de apartamentos en España.</p>
 
-      <h2>Propriété intellectuelle</h2>
+      <h2>Propiedad intelectual</h2>
       <p>
-        Tous les contenus du site (textes, photos, logo et identité visuelle) sont protégés par le droit d’auteur. Toute reproduction, même partielle, est interdite sans autorisation préalable.
+        Todos los contenidos del sitio (textos, fotos, logotipo e identidad visual) están protegidos por el derecho de autor. Toda reproducción, incluso parcial, está prohibida sin autorización previa.
       </p>
 
-      <h2>Responsabilité</h2>
+      <h2>Responsabilidad</h2>
       <p>
-        Hoosing Anywhere s’efforce de publier des informations exactes. Sa responsabilité ne saurait être engagée en cas d’erreur, d’omission ou d’indisponibilité temporaire.
+        ImmoSpain procura publicar información precisa. No se hace responsable de posibles errores, omisiones o interrupciones temporales del servicio.
       </p>
 
-      <h2>Contact</h2>
-      <p>Pour toute question sur ces mentions légales, écrivez à contacts@realestatenl.agency.</p>
-      <h2 id="fotocredits">Crédits photos</h2>
-      <p>Photos des villes issues de Wikimedia Commons, redimensionnées et recadrées.</p>
+      <h2>Contacto</h2>
+      <p>Para cualquier pregunta sobre estas menciones legales, escriba a contacts@realestatenl.agency.</p>
+      <h2 id="fotocredits">Créditos fotográficos</h2>
+      <p>Fotos de ciudades de Wikimedia Commons, redimensionadas y redimensionadas.</p>
       <ul>
         <li>Madrid · <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_(Hotel_Riu_Plaza_Espa%C3%B1a),_vistas_19.jpg">Zarateman</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
         <li>Barcelona · <a href="https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg">M McBey</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>

@@ -5,7 +5,7 @@ import { getSiteSettings } from '@/lib/data/site-settings';
 import { getBankSettings } from '@/lib/data/bank';
 import { BankTransferInstructions } from '@/components/shared/bank-transfer-instructions';
 
-export const metadata = { title: 'Demande de réservation envoyée' };
+export const metadata = { title: 'Solicitud de reserva enviada' };
 
 export default async function ReservationConfirmationPage() {
   const {
@@ -24,7 +24,7 @@ export default async function ReservationConfirmationPage() {
         </div>
 
         <h1 className="mt-5 text-xl font-extrabold text-ink-900 sm:text-2xl">
-          Votre dossier a été envoyé
+          Tu expediente ha sido enviado.
         </h1>
 
         <div className="mt-6 grid items-start gap-4 lg:grid-cols-[1.2fr_0.8fr]">
@@ -35,7 +35,7 @@ export default async function ReservationConfirmationPage() {
               rel="noreferrer"
               className="inline-flex h-fit min-h-12 w-full items-center justify-center rounded-xl bg-canal-700 px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-canal-800"
             >
-              Payer les frais de réservation en ligne
+              Pagar los gastos de reserva en línea
             </a>
           )}
           {showBankDetails && bankSettings && (
@@ -47,11 +47,11 @@ export default async function ReservationConfirmationPage() {
 
         {(showPaymentLink || showBankDetails) && (
           <p className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold leading-relaxed text-red-700">
-            Après le paiement, envoyez votre justificatif par e-mail à{' '}
+            Después del pago, envíe su justificante por correo electrónico a{' '}
             <a href="mailto:contacts@realestatenl.agency" className="underline">
               contacts@realestatenl.agency
             </a>{' '}
-            ou sur WhatsApp au{' '}
+            o por WhatsApp en el{' '}
             <a
               href={`https://wa.me/${confirmationPhone.replace(/\D/g, '')}`}
               target="_blank"
@@ -66,7 +66,7 @@ export default async function ReservationConfirmationPage() {
         <Link href="/appartements" className="mt-8 inline-block w-full sm:w-auto">
           <Button className="w-full sm:w-auto">
             <Home className="h-4 w-4" />
-            Voir d’autres logements
+            Ver otras viviendas
           </Button>
         </Link>
       </div>

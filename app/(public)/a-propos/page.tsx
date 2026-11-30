@@ -4,30 +4,30 @@ import { FadeIn } from '@/components/ui/fade-in';
 import { SectionHeading } from '@/components/ui/section-heading';
 
 export const metadata: Metadata = {
-  title: 'À propos',
-  description: 'Hoosing Anywhere est spécialisé dans la location d’appartements en Espagne.',
+  title: 'Quiénes somos',
+  description: 'ImmoSpain se especializa en alquiler de apartamentos en España.',
 };
 
 const VALUES = [
   {
     icon: ShieldCheck,
-    title: 'Confiance',
-    description: 'Chaque annonce est vérifiée par notre équipe avant publication.',
+    title: 'Confianza',
+    description: 'Cada anuncio es verificado por nuestro equipo antes de su publicación.',
   },
   {
     icon: MapPinned,
-    title: 'Expertise locale',
-    description: 'Une connaissance approfondie des quartiers de Madrid, de Barcelone, de Valence et d’autres villes espagnoles.',
+    title: 'Experiencia local',
+    description: 'Un profundo conocimiento de los barrios de Madrid, Barcelona, Valencia y otras ciudades españolas.',
   },
   {
     icon: Users,
-    title: 'Accompagnement',
-    description: 'Un suivi personnalisé de la recherche jusqu’à l’emménagement.',
+    title: 'Acompañamiento',
+    description: 'Un seguimiento personalizado de la búsqueda hasta la mudanza.',
   },
   {
     icon: Clock,
-    title: 'Réactivité',
-    description: 'Des délais de réponse rapides pour ne pas manquer le bon logement.',
+    title: 'Reactividad',
+    description: 'Tiempos de respuesta rápidos para no perder el alojamiento adecuado.',
   },
 ];
 
@@ -37,12 +37,12 @@ export default function AProposPage() {
       <section className="relative overflow-hidden bg-ink-950 py-20 sm:py-28">
         <div className="container-app relative">
           <FadeIn>
-            <span className="text-eyebrow uppercase text-sand-300">Notre agence</span>
+            <span className="text-eyebrow uppercase text-sand-300">Nuestra agencia</span>
             <h1 className="mt-3 max-w-2xl text-display-md font-extrabold text-white sm:text-display-lg">
-              Votre partenaire pour louer en Espagne
+              Su socio para alquilar en España
             </h1>
             <p className="mt-4 max-w-xl text-sand-200">
-              Hoosing Anywhere accompagne les particuliers, les professionnels et les expatriés dans leur recherche d’un logement à louer en Espagne.
+              ImmoSpain acompaña a los particulares, profesionales y expatriados en su búsqueda de un alojamiento para alquilar en España.
             </p>
           </FadeIn>
         </div>
@@ -52,14 +52,14 @@ export default function AProposPage() {
         <div className="container-app max-w-3xl">
           <FadeIn>
             <SectionHeading
-              eyebrow="Notre mission"
-              title="Simplifier la location d’appartements en Espagne"
+              eyebrow="Nuestra misión"
+              title="Simplificar el alquiler de apartamentos en España"
             />
             <p className="mt-4 leading-relaxed text-ink-500">
-              Le marché locatif espagnol peut être complexe quand on arrive dans le pays. Hoosing Anywhere propose des annonces vérifiées, organise les visites et suit chaque réservation, de la première demande à la remise des clés.
+              El mercado de alquiler español puede ser complejo cuando llegas al país. ImmoSpain ofrece anuncios verificados, organiza visitas y sigue cada reserva, desde la primera solicitud hasta la entrega de las llaves.
             </p>
             <p className="mt-4 leading-relaxed text-ink-500">
-              Nous travaillons avec des propriétaires et des gestionnaires à Madrid, Barcelone, Valence, Séville, Málaga et Alicante pour proposer des logements qui répondent à différents besoins.
+              Trabajamos con propietarios y administradores en Madrid, Barcelona, Valencia, Sevilla, Málaga y Alicante para ofrecer alojamiento que responda a diferentes necesidades.
             </p>
           </FadeIn>
         </div>
@@ -68,7 +68,7 @@ export default function AProposPage() {
       <section className="border-t border-ink-100 bg-white py-16 sm:py-20">
         <div className="container-app">
           <FadeIn>
-            <SectionHeading eyebrow="Nos valeurs" title="Ce qui nous guide au quotidien" align="center" className="mx-auto" />
+            <SectionHeading eyebrow="Nuestros valores" title="Lo que nos guía a diario" align="center" className="mx-auto" />
           </FadeIn>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((value, i) => (

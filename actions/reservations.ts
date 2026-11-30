@@ -23,7 +23,7 @@ export async function createReservation(
   if (!parsed.success) {
     return {
       success: false,
-      message: 'Merci de corriger les champs indiqués.',
+      message: 'Por favor, corrija los campos indicados.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -39,7 +39,7 @@ export async function createReservation(
     console.error('RESERVATION PAYMENT PROPERTY ERROR:', propertyError);
     return {
       success: false,
-      message: 'Ce logement n’est plus disponible.',
+      message: 'Esta vivienda ya no está disponible.',
     };
   }
 
@@ -49,25 +49,25 @@ export async function createReservation(
   ]);
 
   const emailResult = await sendAdminAlert(
-    `Nouvelle demande de réservation — ${property.title}`,
+    `Nueva solicitud de reserva — ${property.title}`,
     {
       ...getPropertyEmailDetails(
         property,
         amenityLabels
       ),
-      'Frais de réservation (50 % du loyer)': `${property.monthly_price / 2} €`,
-      'Lien de paiement': siteSettings.payment_link,
-      Client: `${parsed.data.firstName} ${parsed.data.lastName}`,
-      Email: parsed.data.email,
-      Téléphone: parsed.data.phone,
-      'Date souhaitée': parsed.data.desiredMoveInDate,
-      Durée: `${parsed.data.durationMonths} mois`,
-      Occupants: parsed.data.occupantsCount,
-      'Animaux de compagnie': parsed.data.hasPets ? 'Oui' : 'Non',
-      'Contrat de travail': parsed.data.employmentContract,
-      'Revenu mensuel': `${parsed.data.monthlyIncome} €`,
-      'Ville d’origine': parsed.data.originCity,
-      Message: parsed.data.message || undefined,
+      'Gastos de reserva (50 % del alquiler)': `${property.monthly_price / 2} €`,
+      'Enlace de pago': siteSettings.payment_link,
+      Cliente: `${parsed.data.firstName} ${parsed.data.lastName}`,
+      'Correo electrónico': parsed.data.email,
+      Teléfono: parsed.data.phone,
+      'Fecha deseada': parsed.data.desiredMoveInDate,
+      Duración: `${parsed.data.durationMonths} meses`,
+      Ocupantes: parsed.data.occupantsCount,
+      'Animales de compañía': parsed.data.hasPets ? 'Sí' : 'No',
+      'Contrato de trabajo': parsed.data.employmentContract,
+      'Ingresos mensuales': `${parsed.data.monthlyIncome} €`,
+      'Ciudad de origen': parsed.data.originCity,
+      Mensaje: parsed.data.message || undefined,
     }
   );
 
@@ -75,13 +75,13 @@ export async function createReservation(
     console.error('RESERVATION PAYMENT EMAIL FAILED:', emailResult.reason);
     return {
       success: false,
-      message: 'Impossible d’envoyer l’e-mail. Réessayez.',
+      message: 'No se puede enviar el correo electrónico. Inténtelo de nuevo.',
     };
   }
 
   return {
     success: true,
-    message: 'Vous recevrez une notification par e-mail.',
+    message: 'Recibirá una notificación por correo electrónico.',
   };
 }
 

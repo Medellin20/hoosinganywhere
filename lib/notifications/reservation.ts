@@ -41,25 +41,25 @@ export async function notifyAdminOfReservation(
   }
 
   const result = await sendAdminAlert(
-    `Nouveau dossier de paiement de réservation — ${reservation.reference}`,
+    `Nuevo expediente de pago de reserva — ${reservation.reference}`,
     {
-      Référence: reservation.reference,
+      Referencia: reservation.reference,
       ...getPropertyEmailDetails(
         property,
         await getAmenityLabels(property.id)
       ),
-      'Frais de réservation (50 % du loyer)': `${property.monthly_price / 2} €`,
-      Client: `${client.first_name} ${client.last_name}`,
-      Email: client.email,
-      Téléphone: client.phone,
-      'Date souhaitée': reservation.desired_move_in_date,
-      Durée: `${reservation.duration_months} mois`,
-      Occupants: reservation.occupants_count,
-      'Animaux de compagnie': reservation.has_pets ? 'Oui' : 'Non',
-      'Contrat de travail': reservation.employment_contract,
-      'Revenu mensuel': reservation.monthly_income === null ? undefined : `${reservation.monthly_income} €`,
-      'Ville d’origine': reservation.origin_city,
-      Message: reservation.message,
+      'Gastos de reserva (50 % del alquiler)': `${property.monthly_price / 2} €`,
+      Cliente: `${client.first_name} ${client.last_name}`,
+      'Correo electrónico': client.email,
+      Teléfono: client.phone,
+      'Fecha deseada': reservation.desired_move_in_date,
+      Duración: `${reservation.duration_months} meses`,
+      Ocupantes: reservation.occupants_count,
+      'Animales de compañía': reservation.has_pets ? 'Sí' : 'No',
+      'Contrato de trabajo': reservation.employment_contract,
+      'Ingresos mensuales': reservation.monthly_income === null ? undefined : `${reservation.monthly_income} €`,
+      'Ciudad de origen': reservation.origin_city,
+      Mensaje: reservation.message,
     }
   );
 

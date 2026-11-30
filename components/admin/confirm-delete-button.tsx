@@ -14,7 +14,7 @@ export function ConfirmDeleteButton({
   action,
   confirmTitle,
   confirmDescription,
-  label = 'Supprimer',
+  label = 'Eliminar',
   size = 'sm',
 }: {
   action: () => Promise<ActionResult>;
@@ -37,7 +37,7 @@ export function ConfirmDeleteButton({
           router.refresh();
         } else toast.error(result.message);
       } catch {
-        toast.error('Connexion impossible. Merci de réessayer.');
+        toast.error('Gracias por intentarlo de nuevo.');
       }
     });
   }
@@ -52,10 +52,10 @@ export function ConfirmDeleteButton({
         <p className="text-sm text-ink-500">{confirmDescription}</p>
         <div className="mt-6 flex gap-2.5">
           <Button type="button" disabled={isPending} variant="outline" className="flex-1" onClick={() => setOpen(false)}>
-            Annuler
+            Cancelar
           </Button>
           <Button type="button" variant="destructive" className="flex-1" isLoading={isPending} onClick={handleConfirm}>
-            Confirmer la suppression
+            Confirmar eliminación
           </Button>
         </div>
       </Modal>

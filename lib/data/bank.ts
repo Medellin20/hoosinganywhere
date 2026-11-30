@@ -4,11 +4,11 @@ import type { BankSettings } from '@/types/database';
 
 export const DEMO_BANK_SETTINGS: BankSettings = {
   id: 1,
-  beneficiary_name: 'Hoosing Anywhere (EXEMPLE)',
+  beneficiary_name: 'ImmoSpain (EJEMPLO)',
   iban: 'NL00 TEST 0000 0000 00',
   bic: 'TESTNL2A',
-  bank_name: 'Banque de démonstration',
-  payment_instructions: 'RIB de démonstration — ne pas effectuer de virement avant son remplacement dans l’espace administrateur.',
+  bank_name: 'Banco de demostración',
+  payment_instructions: 'Datos bancarios de ejemplo. No realices transferencias hasta que se sustituyan en el panel de administración.',
   default_deposit_amount: 0,
   show_on_confirmations: true,
   updated_at: new Date(0).toISOString(),

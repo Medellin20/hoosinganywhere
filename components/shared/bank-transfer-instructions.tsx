@@ -1,4 +1,4 @@
-import { frenchLabel } from '@/lib/utils/french-display';
+import { spanishLabel } from '@/lib/utils/spanish-display';
 import { AlertTriangle, Landmark } from 'lucide-react';
 import type { BankSettings } from '@/types/database';
 import { formatPrice } from '@/lib/utils/format';
@@ -19,34 +19,34 @@ export function BankTransferInstructions({
     <div className="rounded-2xl border border-ink-100 bg-white p-4 text-left sm:p-5">
       <div className="flex items-start gap-2 text-ink-700">
         <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-canal-600" />
-        <h3 className="text-sm font-bold leading-snug sm:text-base">Coordonnées bancaires pour votre virement</h3>
+        <h3 className="text-sm font-bold leading-snug sm:text-base">Datos bancarios para su transferencia</h3>
       </div>
 
       {isExample && (
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm font-semibold text-amber-800">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          RIB de démonstration : ne pas effectuer de virement. Remplacez-le dans l’espace administrateur.
+          Datos bancarios de ejemplo. No realices transferencias. Actualiza los datos en el panel de administración.
         </div>
       )}
 
       {amount !== undefined && (
         <div className="mt-4 flex flex-col gap-1 rounded-xl bg-ink-700 px-4 py-3.5 text-white min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between">
-          <span className="text-sm font-medium">Montant à verser</span>
+          <span className="text-sm font-medium">Suma pendiente de pago</span>
           <span className="text-lg font-extrabold">{formatPrice(amount)}</span>
         </div>
       )}
 
       <div className="mt-4 space-y-3">
-        <CopyableField label="Bénéficiaire" value={bankSettings.beneficiary_name} />
+        <CopyableField label="Beneficiario" value={bankSettings.beneficiary_name} />
         <CopyableField label="IBAN" value={bankSettings.iban} mono />
         {bankSettings.bic && <CopyableField label="BIC" value={bankSettings.bic} mono />}
-        <CopyableField label="Banque" value={bankSettings.bank_name} />
-        {reference && <CopyableField label="Référence à indiquer" value={reference} mono highlight />}
+        <CopyableField label="Banco" value={bankSettings.bank_name} />
+        {reference && <CopyableField label="Referencia que debe indicarse" value={reference} mono highlight />}
       </div>
 
       {bankSettings.payment_instructions && (
         <p className="mt-4 rounded-xl bg-sand-100/70 p-3.5 text-xs leading-relaxed text-ink-500">
-          {frenchLabel(bankSettings.payment_instructions)}
+          {spanishLabel(bankSettings.payment_instructions)}
         </p>
       )}
     </div>

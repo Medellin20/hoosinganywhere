@@ -21,11 +21,11 @@ import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Accueil', icon: Home },
-  { href: '/appartements', label: 'Nos biens', icon: Building2 },
-  { href: '/comment-ca-marche', label: 'Comment ça marche', icon: Workflow },
-  { href: '/a-propos', label: 'À propos', icon: Info },
-  { href: '/contact', label: 'Contact', icon: Mail },
+  { href: '/', label: 'Inicio', icon: Home },
+  { href: '/appartements', label: 'Nuestras viviendas', icon: Building2 },
+  { href: '/comment-ca-marche', label: 'Cómo funciona', icon: Workflow },
+  { href: '/a-propos', label: 'Quiénes somos', icon: Info },
+  { href: '/contact', label: 'Contacto', icon: Mail },
 ];
 
 function isActivePath(pathname: string, href: string) {
@@ -92,12 +92,12 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-ink-500 transition-colors hover:text-ink-900"
           >
             <User className="h-4 w-4" />
-            Mon compte
+            Mi cuenta
           </Link>
           <Link href="/appartements">
             <Button size="md">
               <Search className="h-4 w-4" />
-              Découvrir nos biens
+              Ver nuestras viviendas
             </Button>
           </Link>
           <div ref={tabletMenuRef} className="relative">
@@ -108,7 +108,7 @@ export function Navbar() {
               aria-controls="main-dropdown-menu"
               className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-ink-200 bg-white px-3.5 py-2 text-sm font-semibold text-ink-700 hover:bg-sand-100"
             >
-              <Menu className="h-4.5 w-4.5" /> Menu
+              <Menu className="h-4.5 w-4.5" /> Menú
             </button>
             <AnimatePresence>
               {tabletOpen && (
@@ -118,7 +118,7 @@ export function Navbar() {
                       <link.icon className="h-4.5 w-4.5 text-canal-600" /> {link.label}
                     </Link>
                   ))}
-                  <Link href="/faq" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-600 hover:bg-sand-100"><CircleHelp className="h-4.5 w-4.5 text-canal-600" /> Questions fréquentes</Link>
+                  <Link href="/faq" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-600 hover:bg-sand-100"><CircleHelp className="h-4.5 w-4.5 text-canal-600" /> Preguntas frecuentes</Link>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -129,7 +129,7 @@ export function Navbar() {
           <button
             onClick={() => setMobileOpen((open) => !open)}
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-ink-700 hover:bg-sand-100"
-            aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -145,7 +145,7 @@ export function Navbar() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
               role="menu"
-              aria-label="Navigation principale"
+              aria-label="Navegación principal"
               className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-ink-100 bg-white shadow-lifted md:hidden"
             >
               <div className="container-app py-3">
@@ -176,14 +176,14 @@ export function Navbar() {
                   className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-600 hover:bg-sand-100"
                 >
                   <CircleHelp className="h-5 w-5" />
-                  Questions fréquentes
+                  Preguntas frecuentes
                 </Link>
                 <Link
                   href="/mon-compte"
                   className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-600 hover:bg-sand-100"
                 >
                   <User className="h-4.5 w-4.5" />
-                  Mon compte
+                  Mi cuenta
                 </Link>
               </div>
             </motion.div>

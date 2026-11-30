@@ -22,31 +22,31 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Hoosing Anywhere — Location d’appartements en Espagne',
-    template: '%s | Hoosing Anywhere',
+    default: 'ImmoSpain — Alquiler de apartamentos en España',
+    template: '%s | ImmoSpain',
   },
   description:
-    'Hoosing Anywhere vous accompagne dans la recherche, la visite et la réservation d’appartements à louer à Madrid, Barcelone, Valence, Séville, Málaga et Alicante.',
+    'ImmoSpain te ayuda a buscar, visitar y reservar apartamentos en alquiler en Madrid, Barcelona, Valencia, Sevilla, Málaga y Alicante.',
   keywords: [
-    'location appartement Espagne',
-    'appartement Madrid',
-    'location appartement Barcelone',
-    'logement pour expatriés en Espagne',
-    'Hoosing Anywhere',
+    'alquiler apartamento España',
+    'apartamento Madrid',
+    'Alquilar apartamento Barcelona',
+    'alojamiento para expatriados en España',
+    'ImmoSpain',
   ],
   openGraph: {
     type: 'website',
-    locale: 'fr_FR',
-    siteName: 'Hoosing Anywhere',
-    title: 'Hoosing Anywhere — Location d’appartements en Espagne',
+    locale: 'es_ES',
+    siteName: 'ImmoSpain',
+    title: 'ImmoSpain — Alquiler de apartamentos en España',
     description:
-      'Recherchez, visitez et réservez votre prochain logement en Espagne.',
+      'Busque, visite y reserve su próximo alojamiento en España.',
     url: siteUrl,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hoosing Anywhere — Location d’appartements en Espagne',
-    description: 'Trouvez votre prochain logement en Espagne.',
+    title: 'ImmoSpain — Alquiler de apartamentos en España',
+    description: 'Encuentre su próximo alojamiento en España.',
   },
   robots: {
     index: true,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={openSans.variable}>
+    <html lang="es" className={openSans.variable}>
       <body className="font-sans">
         {children}
         <Toaster

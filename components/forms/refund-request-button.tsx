@@ -36,34 +36,33 @@ export function RefundRequestButton({ guaranteePaymentId }: { guaranteePaymentId
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
         <RotateCcw className="h-3.5 w-3.5" />
-        Demander un remboursement
+        Solicitar reembolso
       </Button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Demander le remboursement de votre garantie">
+      <Modal open={open} onClose={() => setOpen(false)} title="Solicitar el reembolso de su garantía">
         <p className="text-sm text-ink-500">
-          Si vous renoncez finalement à ce logement, vous pouvez demander le remboursement de votre
-          garantie. Notre équipe traitera votre demande et vous tiendra informé de son avancement.
+          Si finalmente renuncia a este alojamiento, puede solicitar el reembolso de su garantía. Nuestro equipo tramitará su solicitud y le mantendrá informado de su progreso.
         </p>
 
         <div className="mt-4">
-          <Label htmlFor="reason">Raison (facultatif)</Label>
+          <Label htmlFor="reason">Razones (opcional)</Label>
           <Textarea
             id="reason"
             rows={3}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            placeholder="Expliquez brièvement votre décision..."
+            placeholder="Explique brevemente su decisión..."
           />
         </div>
 
         <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-sm text-ink-600">
           <Checkbox checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5" />
-          Je confirme vouloir annuler ma réservation et demander le remboursement de ma garantie.
+          Confirmo que quiero cancelar mi reserva y pedir el reembolso de mi garantía.
         </label>
 
         <div className="mt-6 flex gap-2.5">
           <Button variant="outline" className="flex-1" onClick={() => setOpen(false)}>
-            Annuler
+            Cancelar
           </Button>
           <Button
             variant="destructive"
@@ -72,7 +71,7 @@ export function RefundRequestButton({ guaranteePaymentId }: { guaranteePaymentId
             isLoading={isPending}
             onClick={handleSubmit}
           >
-            Confirmer la demande
+            Confirmar la solicitud
           </Button>
         </div>
       </Modal>

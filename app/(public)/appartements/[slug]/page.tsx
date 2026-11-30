@@ -1,4 +1,4 @@
-import { frenchLabel } from '@/lib/utils/french-display';
+import { spanishLabel } from '@/lib/utils/spanish-display';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -30,7 +30,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const property = await getPropertyBySlug(params.slug);
-  if (!property) return { title: 'Logement introuvable' };
+  if (!property) return { title: 'Vivienda no encontrada' };
   const description = generatePropertyDescriptionFromProperty(property);
 
   const primaryImage = property.property_images.find((i) => i.is_primary) ?? property.property_images[0];
@@ -55,7 +55,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   const description = generatePropertyDescriptionFromProperty(
     property,
-    property.amenities.map((amenity) => frenchLabel(amenity.label_fr))
+    property.amenities.map((amenity) => spanishLabel(amenity.label_fr))
   );
   const similar = await getSimilarProperties(property, 3);
   const statusMeta = PROPERTY_STATUS_LABELS[property.status];
@@ -82,9 +82,9 @@ export default async function PropertyDetailPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="mb-5 flex items-center gap-1.5 text-sm text-ink-400">
-        <Link href="/" className="hover:text-ink-700">Accueil</Link>
+        <Link href="/" className="hover:text-ink-700">Inicio</Link>
         <span>/</span>
-        <Link href="/appartements" className="hover:text-ink-700">Nos biens</Link>
+        <Link href="/appartements" className="hover:text-ink-700">Nuestras viviendas</Link>
         <span>/</span>
         <span className="truncate text-ink-600">{property.title}</span>
       </nav>
@@ -123,56 +123,56 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-ink-100 bg-white p-5 sm:grid-cols-4">
-              <Feature icon={BedDouble} label="Chambres" value={String(property.bedrooms)} />
-              <Feature icon={Bath} label="Salles de bain" value={String(property.bathrooms)} />
-              <Feature icon={Ruler} label="Surface" value={formatSurface(property.surface_m2)} />
+              <Feature icon={BedDouble} label="Dormitorios" value={String(property.bedrooms)} />
+              <Feature icon={Bath} label="Baños" value={String(property.bathrooms)} />
+              <Feature icon={Ruler} label="Superficie" value={formatSurface(property.surface_m2)} />
               <Feature
                 icon={Building}
-                label="Étage"
-                value={property.floor != null ? `${property.floor}${property.floor === 0 ? ' (RDC)' : ''}` : '—'}
+                label="Planta"
+                value={property.floor != null ? `${property.floor}${property.floor === 0 ? ' (planta baja)' : ''}` : '—'}
               />
             </div>
 
             <div className="mt-10">
-              <h2 className="text-lg font-bold text-ink-900">Présentation</h2>
+              <h2 className="text-lg font-bold text-ink-900">Descripción</h2>
               <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-600">
                 {description}
               </p>
             </div>
 
             <div className="mt-10">
-              <h2 className="text-lg font-bold text-ink-900">Détails du logement</h2>
+              <h2 className="text-lg font-bold text-ink-900">Detalles de la vivienda</h2>
               <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-                <DetailRow label="Publié le" value={formatDate(property.created_at)} />
-                <DetailRow label="Dépôt de garantie" value={formatPrice(property.deposit_amount)} />
-                <DetailRow label="Type de contrat" value={frenchLabel(property.contract_type)} />
-                <DetailRow label="Intérieur" value={frenchLabel(property.interior_type)} />
-                <DetailRow label="État d’entretien" value={frenchLabel(property.maintenance_condition)} />
+                <DetailRow label="Publicado el" value={formatDate(property.created_at)} />
+                <DetailRow label="Depósito de garantía" value={formatPrice(property.deposit_amount)} />
+                <DetailRow label="Tipo de contrato" value={spanishLabel(property.contract_type)} />
+                <DetailRow label="Interior" value={spanishLabel(property.interior_type)} />
+                <DetailRow label="Estado de mantenimiento" value={spanishLabel(property.maintenance_condition)} />
                 <DetailRow
-                  label="Ameublement"
-                  value={property.is_furnished ? 'Meublé' : 'Non meublé'}
+                  label="Amueblado"
+                  value={property.is_furnished ? 'Amueblado' : 'Sin amueblar'}
                 />
                 <DetailRow
-                  label="Disponible à partir du"
-                  value={property.available_from ? formatDate(property.available_from) : 'Nous consulter'}
+                  label="Disponible a partir del"
+                  value={property.available_from ? formatDate(property.available_from) : 'Consultarnos'}
                 />
                 <DetailRow
-                  label="Durée minimale de location"
-                  value={`${property.minimum_stay_months ?? 12} mois`}
+                  label="Duración mínima del alquiler"
+                  value={`${property.minimum_stay_months ?? 12} meses`}
                 />
-                <DetailRow label="Volume" value={property.volume_m3 ? `${property.volume_m3} m³` : '—'} />
-                <DetailRow label="Nombre d’étages" value={property.floors_count ? String(property.floors_count) : '—'} />
-                <DetailRow label="Type de construction" value={frenchLabel(property.construction_type)} />
-                <DetailRow label="Année de construction" value={property.construction_year ? String(property.construction_year) : '—'} />
-                <DetailRow label="Classe énergétique" value={property.energy_label || '—'} />
-                <DetailRow label="Parking" value={property.has_parking ? 'Oui' : 'Non'} />
-                <DetailRow label="Garage" value={property.has_garage ? 'Oui' : 'Non'} />
+                <DetailRow label="Volumen" value={property.volume_m3 ? `${property.volume_m3} m³` : '—'} />
+                <DetailRow label="Número de plantas" value={property.floors_count ? String(property.floors_count) : '—'} />
+                <DetailRow label="Tipo de construcción" value={spanishLabel(property.construction_type)} />
+                <DetailRow label="Año de construcción" value={property.construction_year ? String(property.construction_year) : '—'} />
+                <DetailRow label="Clase energética" value={property.energy_label || '—'} />
+                <DetailRow label="Aparcamiento" value={property.has_parking ? 'Sí' : 'No'} />
+                <DetailRow label="Garaje" value={property.has_garage ? 'Sí' : 'No'} />
               </dl>
             </div>
 
             {property.amenities.length > 0 && (
               <div className="mt-10">
-                <h2 className="text-lg font-bold text-ink-900">Équipements</h2>
+                <h2 className="text-lg font-bold text-ink-900">Equipo</h2>
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {property.amenities.map((a) => (
                     <div
@@ -180,7 +180,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                       className="flex items-center gap-2.5 rounded-xl border border-ink-100 bg-white px-3.5 py-3 text-sm text-ink-600"
                     >
                       <AmenityIcon name={a.icon} className="h-4.5 w-4.5 text-canal-600" />
-                      {frenchLabel(a.label_fr)}
+                      {spanishLabel(a.label_fr)}
                     </div>
                   ))}
                 </div>
@@ -198,31 +198,31 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <span className="text-3xl font-extrabold text-ink-900">
                   {formatPrice(property.monthly_price)}
                 </span>
-                <span className="text-ink-400">/ mois</span>
+                <span className="text-ink-400">/ mes</span>
               </div>
               {isBookable ? (
                 <div className="mt-5 space-y-2.5">
                   <Link href={`/appartements/${property.slug}/visite`} className="block">
                     <Button className="w-full" size="lg">
                       <MessageCircle className="h-4.5 w-4.5" />
-                      Voir les options de visite et de réservation
+                      Ver opciones de visita y reserva
                     </Button>
                   </Link>
                 </div>
               ) : (
                 <div className="mt-5 rounded-xl bg-sand-100 p-4 text-sm text-ink-500">
-                  Ce logement n’est plus disponible à la réservation pour le moment.
+                  Esta vivienda no se puede reservar por el momento.
                 </div>
               )}
 
               <div className="mt-5 space-y-2 border-t border-ink-100 pt-5 text-sm text-ink-500">
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5"><Sofa className="h-3.5 w-3.5" /> Meublé</span>
-                  <span className="font-medium text-ink-700">{property.is_furnished ? 'Oui' : 'Non'}</span>
+                  <span className="flex items-center gap-1.5"><Sofa className="h-3.5 w-3.5" /> Amueblado</span>
+                  <span className="font-medium text-ink-700">{property.is_furnished ? 'Sí' : 'No'}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5"><ArrowUpDown className="h-3.5 w-3.5" /> Ascenseur</span>
-                  <span className="font-medium text-ink-700">{property.has_elevator ? 'Oui' : 'Non'}</span>
+                  <span className="flex items-center gap-1.5"><ArrowUpDown className="h-3.5 w-3.5" /> Ascensor</span>
+                  <span className="font-medium text-ink-700">{property.has_elevator ? 'Sí' : 'No'}</span>
                 </div>
               </div>
             </div>
@@ -232,7 +232,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
       {similar.length > 0 && (
         <div className="mt-16">
-          <h2 className="text-lg font-bold text-ink-900">Logements similaires</h2>
+          <h2 className="text-lg font-bold text-ink-900">Viviendas similares</h2>
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {similar.map((p) => (
               <PropertyCard key={p.id} property={p} />

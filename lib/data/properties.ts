@@ -116,7 +116,7 @@ export async function getAvailableCities(): Promise<string[]> {
   const { data, error } = await query;
 
   if (error || !data) return [];
-  return Array.from(new Set(data.map((r) => r.city))).sort();
+  return Array.from(new Set(data.map((r) => r.city))).sort((a, b) => a.localeCompare(b, 'es-ES'));
 }
 
 /** Villes ayant au moins un logement publié, avec leur nombre d'annonces. */
@@ -133,7 +133,7 @@ export async function getAvailableCityCounts(): Promise<{ city: string; count: n
   const counts = new Map<string, number>();
   for (const row of data) counts.set(row.city, (counts.get(row.city) ?? 0) + 1);
   return Array.from(counts, ([city, count]) => ({ city, count }))
-    .sort((a, b) => a.city.localeCompare(b.city, 'fr'));
+    .sort((a, b) => a.city.localeCompare(b.city, 'es-ES'));
 }
 
 export interface CityPropertySummary {
@@ -173,7 +173,7 @@ export async function getCityPropertySummaries(): Promise<CityPropertySummary[]>
     count: summary.count,
     averagePrice: Math.round(summary.total / summary.count),
     imageUrl: summary.imageUrl,
-  })).sort((a, b) => b.count - a.count || a.city.localeCompare(b.city, 'fr'));
+  })).sort((a, b) => b.count - a.count || a.city.localeCompare(b.city, 'es-ES'));
 }
 
 /** Biens mis en avant pour la page d'accueil. */

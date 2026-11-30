@@ -14,7 +14,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     .maybeSingle();
 
   if (error) {
-    throw new Error(`Impossible de charger les paramètres du site : ${error.message}`);
+    throw new Error(`No se puede cargar la configuración del sitio: ${error.message}`);
   }
 
   const paymentLink = data?.payment_link?.trim() ?? '';

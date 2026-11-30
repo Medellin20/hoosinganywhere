@@ -34,7 +34,7 @@ export function PropertyRowActions({
           router.refresh();
         } else toast.error(result.message);
       } catch {
-        toast.error('Connexion impossible. Merci de réessayer.');
+        toast.error('Gracias por intentarlo de nuevo.');
       }
     });
   }
@@ -45,30 +45,30 @@ export function PropertyRowActions({
         value={status}
         onUpdate={(newStatus) => updatePropertyStatus(id, newStatus)}
         options={[
-          { value: 'draft', label: 'Brouillon' },
+          { value: 'draft', label: 'Borrador' },
           { value: 'available', label: 'Disponible' },
-          { value: 'reserved', label: 'Réservé' },
-          { value: 'rented', label: 'Loué' },
-          { value: 'unavailable', label: 'Indisponible' },
+          { value: 'reserved', label: 'Reservado' },
+          { value: 'rented', label: 'Alquilado' },
+          { value: 'unavailable', label: 'No disponible' },
         ]}
       />
 
       <Button className="w-full sm:w-auto" variant="outline" size="sm" onClick={handleTogglePublish} disabled={isPending}>
         {isPublished ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-        {isPublished ? 'Dépublier' : 'Publier'}
+        {isPublished ? 'Publica' : 'Publicar'}
       </Button>
 
       <Link href={`/admin/appartements/${id}`} className="w-full sm:w-auto">
         <Button className="w-full" variant="outline" size="sm">
           <Pencil className="h-3.5 w-3.5" />
-          Modifier
+          Editar
         </Button>
       </Link>
 
       <ConfirmDeleteButton
         action={() => deleteProperty(id)}
-        confirmTitle="Supprimer ce bien ?"
-        confirmDescription="Cette action est irréversible et supprimera également toutes les photos associées."
+        confirmTitle="¿Eliminar esta vivienda?"
+        confirmDescription="Esta acción es irreversible y también elimina todas las fotos asociadas."
       />
     </div>
   );

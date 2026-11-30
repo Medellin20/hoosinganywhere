@@ -8,61 +8,61 @@ export const SPANISH_CITIES = [
 ] as const;
 
 export const PROPERTY_TYPES = [
-  { value: 'appartement', label: 'Appartement' },
-  { value: 'studio', label: 'Studio' },
-  { value: 'maison', label: 'Maison' },
-  { value: 'chambre', label: 'Chambre' },
+  { value: 'appartement', label: 'Apartamento' },
+  { value: 'studio', label: 'Estudio' },
+  { value: 'maison', label: 'Casa' },
+  { value: 'chambre', label: 'Habitación' },
   { value: 'loft', label: 'Loft' },
-  { value: 'duplex', label: 'Duplex' },
+  { value: 'duplex', label: 'Dúplex' },
 ] as const;
 
 export const PROPERTY_STATUS_LABELS: Record<string, { label: string; colorClass: string }> = {
-  draft: { label: 'Brouillon', colorClass: 'bg-status-draft' },
+  draft: { label: 'Borrador', colorClass: 'bg-status-draft' },
   available: { label: 'Disponible', colorClass: 'bg-status-available' },
-  reserved: { label: 'Réservé', colorClass: 'bg-status-reserved' },
-  rented: { label: 'Loué', colorClass: 'bg-status-rented' },
-  unavailable: { label: 'Indisponible', colorClass: 'bg-status-draft' },
+  reserved: { label: 'Reservado', colorClass: 'bg-status-reserved' },
+  rented: { label: 'Alquilado', colorClass: 'bg-status-rented' },
+  unavailable: { label: 'No disponible', colorClass: 'bg-status-draft' },
 };
 
 export const VIEWING_STATUS_LABELS: Record<string, string> = {
-  pending: 'En attente',
-  payment_pending: 'Paiement en attente',
-  paid: 'Payée',
-  confirmed: 'Confirmée',
-  cancelled: 'Annulée',
-  completed: 'Terminée',
+  pending: 'Pendiente',
+  payment_pending: 'Pago pendiente',
+  paid: 'Pagado',
+  confirmed: 'Confirmada',
+  cancelled: 'Cancelada',
+  completed: 'Finalizada',
 };
 
 export const VIEWING_FEE = 50;
 
 export const RESERVATION_STATUS_LABELS: Record<string, string> = {
-  submitted: 'Envoyée',
-  under_review: 'En cours d’examen',
-  accepted: 'Acceptée',
-  rejected: 'Refusée',
-  awaiting_guarantee: 'En attente de garantie',
-  guarantee_paid: 'Garantie reçue',
-  confirmed: 'Confirmée',
-  cancelled: 'Annulée',
+  submitted: 'Enviada',
+  under_review: 'En revisión',
+  accepted: 'Aceptada',
+  rejected: 'Denegada',
+  awaiting_guarantee: 'Pendiente de garantía',
+  guarantee_paid: 'Garantía recibida',
+  confirmed: 'Confirmada',
+  cancelled: 'Cancelada',
 };
 
 export const GUARANTEE_STATUS_LABELS: Record<string, string> = {
-  awaiting_payment: 'En attente de virement',
-  payment_declared: 'Virement déclaré',
-  payment_received: 'Virement reçu',
-  reservation_confirmed: 'Réservation confirmée',
-  refund_requested: 'Remboursement demandé',
-  refund_processing: 'Remboursement en cours',
-  refunded: 'Remboursée',
-  cancelled: 'Annulée',
+  awaiting_payment: 'A la espera de la transferencia',
+  payment_declared: 'Transferencia declarada',
+  payment_received: 'Transferencia recibida',
+  reservation_confirmed: 'Reserva confirmada',
+  refund_requested: 'Reembolso solicitado',
+  refund_processing: 'Reembolso en curso',
+  refunded: 'Reembolsada',
+  cancelled: 'Cancelada',
 };
 
 export const REFUND_STATUS_LABELS: Record<string, string> = {
-  requested: 'Demandé',
-  approved: 'Approuvé',
-  processing: 'En cours de traitement',
-  refunded: 'Remboursé',
-  rejected: 'Refusé',
+  requested: 'Solicitado',
+  approved: 'Aprobado',
+  processing: 'En tramitación',
+  refunded: 'Reembolsado',
+  rejected: 'Denegado',
 };
 
 export const TIME_SLOTS = [

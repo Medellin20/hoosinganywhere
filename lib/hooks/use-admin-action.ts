@@ -15,7 +15,7 @@ export function useAdminAction() {
     try {
       await action();
     } catch {
-      toast.error('La connexion a échoué. Réessayez.');
+      toast.error('La conexión ha fallado.');
     } finally {
       busy.current = false;
       setIsSaving(false);

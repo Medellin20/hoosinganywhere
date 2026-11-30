@@ -8,7 +8,7 @@ import { ReservationForm } from '@/components/forms/reservation-form';
 import { formatPrice } from '@/lib/utils/format';
 import { getSiteSettings } from '@/lib/data/site-settings';
 
-export const metadata: Metadata = { title: 'Réserver ce logement' };
+export const metadata: Metadata = { title: 'Reservar esta vivienda' };
 
 export default async function ReservationPage({ params }: { params: { slug: string } }) {
   const [property] = await Promise.all([
@@ -26,17 +26,17 @@ export default async function ReservationPage({ params }: { params: { slug: stri
         className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900"
       >
         <ArrowLeft className="h-4 w-4" />
-        Retour au logement
+        Regreso a la vivienda
       </Link>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <div className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft sm:p-8">
-            <h1 className="text-display-sm font-extrabold text-ink-900">Réserver ce logement</h1>
+            <h1 className="text-display-sm font-extrabold text-ink-900">Reservar esta vivienda</h1>
             <p className="mt-1.5 text-ink-500">{property.title}</p>
             <div className="mt-5 rounded-xl border border-canal-200 bg-canal-50 p-4 text-sm leading-relaxed text-canal-800">
-              <strong>Frais de réservation : {formatPrice(property.monthly_price / 2)}.</strong>{' '}
-              Ce montant correspond à la moitié d’un mois de loyer. Complétez votre dossier, puis utilisez le lien de paiement à la deuxième étape.
+              <strong>Gastos de reserva: {formatPrice(property.monthly_price / 2)}.</strong>{' '}
+              Este importe equivale a la mitad de un mes de alquiler. Completa tu expediente y usa el enlace de pago del segundo paso.
             </div>
             <div className="mt-8">
               <ReservationForm

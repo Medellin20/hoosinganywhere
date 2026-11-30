@@ -33,31 +33,31 @@ export function HeroSearchBar() {
     >
       <label htmlFor="hero-city" className="mb-2 flex items-center gap-2 text-sm font-bold text-ink-900">
         <MapPin className="h-4 w-4 text-canal-600" aria-hidden="true" />
-        Ville
+        Ciudad
           </label>
       <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
         <Select id="hero-city" value={city} onChange={(e) => setCity(e.target.value)}>
-          <option value="">Toutes les villes</option>
+          <option value="">Todas las ciudades</option>
           {SPANISH_CITIES.map((name) => <option key={name} value={name}>{name}</option>)}
         </Select>
         <Button type="submit" className="h-11">
           <Search className="h-4 w-4" aria-hidden="true" />
-          Rechercher
+          Buscar
         </Button>
       </div>
 
       <details className="mt-3 border-t border-ink-100 pt-3">
         <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded text-sm font-semibold text-ink-700 hover:text-canal-700 [&::-webkit-details-marker]:hidden">
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-          Plus de filtres
+          No más filtros
         </summary>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="hero-minPrice" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink-500">
-              <Wallet className="h-3.5 w-3.5" /> Budget min.
+              <Wallet className="h-3.5 w-3.5" /> Presupuesto min.
           </label>
             <Select id="hero-minPrice" value={minPrice} onChange={(e) => setMinPrice(e.target.value)}>
-              <option value="">Aucun</option>
+              <option value="">Ninguno</option>
               {[500, 750, 1000, 1250, 1500, 2000].map((v) => (
                 <option key={v} value={v}>
                   €{v}
@@ -68,10 +68,10 @@ export function HeroSearchBar() {
 
           <div>
             <label htmlFor="hero-maxPrice" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink-500">
-              <Wallet className="h-3.5 w-3.5" /> Budget max.
+              <Wallet className="h-3.5 w-3.5" /> Presupuesto máximo.
           </label>
             <Select id="hero-maxPrice" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)}>
-              <option value="">Aucun</option>
+              <option value="">Ninguno</option>
               {[1000, 1500, 2000, 2500, 3000, 4000, 5000].map((v) => (
                 <option key={v} value={v}>
                   €{v}
@@ -82,10 +82,10 @@ export function HeroSearchBar() {
 
           <div>
             <label htmlFor="hero-bedrooms" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink-500">
-              <BedDouble className="h-3.5 w-3.5" /> Chambres
+              <BedDouble className="h-3.5 w-3.5" /> Salas
           </label>
             <Select id="hero-bedrooms" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)}>
-              <option value="">Indifférent</option>
+              <option value="">Indiferencia</option>
               {[1, 2, 3, 4].map((v) => (
                 <option key={v} value={v}>
                   {v}+
@@ -99,7 +99,7 @@ export function HeroSearchBar() {
               <Building2 className="h-3.5 w-3.5" /> Type
           </label>
             <Select id="hero-type" value={type} onChange={(e) => setType(e.target.value)}>
-              <option value="">Tous types</option>
+              <option value="">Todos los tipos</option>
               {PROPERTY_TYPES.map((t) => (
                 <option key={t.value} value={t.value}>
                   {t.label}
