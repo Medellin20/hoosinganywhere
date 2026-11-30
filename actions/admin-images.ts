@@ -101,6 +101,7 @@ export async function uploadPropertyImages(propertyId: string, formData: FormDat
   revalidatePath(`/admin/appartements/${propertyId}`);
   revalidatePath(`/appartements/${property.slug}`);
   revalidatePath('/appartements');
+  revalidatePath('/');
 
   return { success: true, message: `${uploaded.length} imágenes añadidas.`, data: uploaded };
 }
@@ -155,6 +156,7 @@ export async function deletePropertyImage(imageId: string): Promise<ActionResult
   const slug = (image as any).properties?.slug;
   if (slug) revalidatePath(`/appartements/${slug}`);
   revalidatePath('/appartements');
+  revalidatePath('/');
 
   return { success: true, message: 'Foto eliminada.' };
 }

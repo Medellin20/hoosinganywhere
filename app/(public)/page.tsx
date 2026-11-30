@@ -1,15 +1,12 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
-import { ArrowRight, ShieldCheck, KeyRound, CalendarCheck, Building2, MapPin, Quote, Star } from 'lucide-react';
+import { ArrowRight, ShieldCheck, KeyRound, CalendarCheck, Building2, Quote, Star } from 'lucide-react';
 import { HeroSearchBar } from '@/components/properties/hero-search-bar';
 import { FadeIn } from '@/components/ui/fade-in';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 import { FeaturedProperties } from '@/components/properties/featured-properties';
-import { getCityPropertySummaries, getFeaturedProperties } from '@/lib/data/properties';
-import { formatPrice } from '@/lib/utils/format';
-import { SPANISH_CITIES } from '@/lib/utils/constants';
+import { getFeaturedProperties } from '@/lib/data/properties';
 import { TESTIMONIALS } from '@/lib/data/testimonials';
 
 export const revalidate = 60;
@@ -44,22 +41,7 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const [citySummaries, featuredProperties] = await Promise.all([
-    getCityPropertySummaries(),
-    getFeaturedProperties(3),
-  ]);
-
-  const summariesByCity = new Map(citySummaries.map((summary) => [summary.city, summary]));
-  const destinations = [
-    ...SPANISH_CITIES.map((city) => ({
-      city,
-      summary: summariesByCity.get(city),
-      imageUrl: `/cities/${city.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')}.webp`,
-    })),
-    ...citySummaries
-      .filter((summary) => !SPANISH_CITIES.some((city) => city === summary.city))
-      .map((summary) => ({ city: summary.city, summary, imageUrl: summary.imageUrl })),
-  ];
+  const featuredProperties = await getFeaturedProperties();
 
   return (
     <>
@@ -76,52 +58,6 @@ export default async function HomePage() {
           <HeroSearchBar />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-5 bg-white [clip-path:polygon(0_100%,100%_0,100%_100%)] sm:h-9" />
-      </section>
-
-      <section className="bg-white pb-12 pt-7 sm:pb-16 sm:pt-9" aria-labelledby="popular-cities">
-        <div className="container-app max-w-6xl">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 id="popular-cities" className="text-2xl font-extrabold tracking-tight text-ink-950 sm:text-3xl">
-              Descubre las ciudades más buscadas
-            </h2>
-            <Link href="/appartements" className="inline-flex items-center gap-2 text-sm font-bold text-canal-700 hover:underline">
-              Todos los apartamentos <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:mt-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-7">
-            {destinations.map(({ city, summary, imageUrl }) => (
-              <Link
-                key={city}
-                href={`/appartements?city=${encodeURIComponent(city)}`}
-                className="group block min-w-0 rounded-xl"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-canal-50 sm:aspect-[2/1]">
-                  {imageUrl ? (
-                    <Image
-                      src={imageUrl}
-                      alt=""
-                      fill
-                      sizes="(max-width: 639px) 50vw, (max-width: 1152px) 33vw, 350px"
-                      className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
-                    />
-                  ) : (
-                    <span className="flex h-full items-center justify-center text-canal-600"><MapPin className="h-7 w-7" aria-hidden="true" /></span>
-                  )}
-                </div>
-                <h3 className="mt-2 break-words font-extrabold text-ink-950 group-hover:text-canal-700">{city}</h3>
-                <p className="mt-0.5 text-xs font-medium text-ink-600 sm:text-sm">
-                  {summary
-                    ? `${summary.count} apartamento${summary.count === 1 ? '' : 's'} · Promedio ${formatPrice(summary.averagePrice)} / mes`
-                    : 'Ver anuncios'}
-                </p>
-              </Link>
-            ))}
-          </div>
-          <Link href="/mentions-legales#fotocredits" className="mt-5 inline-block text-xs text-ink-600 underline underline-offset-4">
-            Créditos fotográficos
-          </Link>
-        </div>
       </section>
 
       <FeaturedProperties properties={featuredProperties} />
