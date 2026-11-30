@@ -69,7 +69,7 @@ export function AdminSidebar() {
       </aside>
 
       {/* Topbar mobile */}
-      <div className="sticky top-0 z-40 flex w-full items-center justify-between border-b border-ink-100 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+      <div className="brand-accent sticky top-0 z-40 flex w-full items-center justify-between border-b border-ink-100 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <Link href="/admin" className="flex min-w-0 items-center gap-2">
           <BrandLogo />
         </Link>
@@ -107,7 +107,7 @@ export function AdminSidebar() {
 
 function SidebarHeader({ compact }: { compact?: boolean }) {
   return (
-    <Link href="/admin" className={cn('flex items-center gap-2', !compact && 'px-5 py-5')}>
+    <Link href="/admin" className={cn('flex items-center gap-2', !compact && 'brand-accent relative px-5 py-5')}>
       <div>
         <BrandLogo />
         <p className="mt-2 text-[11px] font-medium uppercase tracking-wide text-sand-400">Administración</p>

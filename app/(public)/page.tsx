@@ -63,13 +63,13 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-brand-orange">
+      <section className="brand-hero relative isolate overflow-hidden bg-ink-950">
         <div className="container-app grid max-w-6xl items-center gap-7 pb-14 pt-10 sm:gap-10 sm:pb-20 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-20">
           <div>
             <h1 className="max-w-xl text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.065em] text-white">
               Encuentre su próximo alojamiento en España
             </h1>
-            <p className="mt-5 max-w-md text-base font-semibold text-ink-950 sm:text-lg">
+            <p className="mt-5 max-w-md text-base font-semibold text-canal-100 sm:text-lg">
               Alquila un apartamento en la ciudad que más te convenga.
             </p>
           </div>
@@ -202,7 +202,7 @@ export default async function HomePage() {
       <section className="pb-20">
         <div className="container-app">
           <FadeIn>
-            <div className="overflow-hidden rounded-3xl bg-ink-700 px-6 py-14 text-center sm:px-16">
+            <div className="brand-hero relative isolate overflow-hidden rounded-3xl bg-ink-950 px-6 py-14 text-center sm:px-16">
               <h2 className="text-display-sm font-extrabold text-white sm:text-display-md">
                 ¿Listo para descubrir su próximo destino?
               </h2>

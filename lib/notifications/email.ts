@@ -165,7 +165,7 @@ export async function sendAdminAlert(
             style="
               padding: 13px 16px;
               font-weight: 600;
-              color: #2D1D17;
+              color: #0B1D42;
               background: ${index % 2 === 0 ? '#f8fafc' : '#ffffff'};
               border-bottom: 1px solid #e8edf1;
               vertical-align: top;
@@ -239,24 +239,24 @@ export async function sendAdminAlert(
             </title>
           </head>
 
-          <body style="margin:0;padding:0;background:#FFF8F4;font-family:Arial,Helvetica,sans-serif;color:#2D1D17;">
+          <body style="margin:0;padding:0;background:#F6F7FB;font-family:Arial,Helvetica,sans-serif;color:#0B1D42;">
             <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
               Nueva solicitud recibida en ImmoSpain.
             </div>
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="padding:32px 12px;background:#FFF8F4;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="padding:32px 12px;background:#F6F7FB;">
               <tr><td align="center">
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(23,43,54,.10);">
-                  <tr><td style="padding:24px 28px;background:#AD3008;">
-                    <p style="margin:0 0 6px;color:#FFE3D5;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">ImmoSpain · Administración</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(5,19,50,.10);">
+                  <tr><td style="padding:24px 28px;background:#051332;">
+                    <p style="margin:0 0 6px;color:#F7D77F;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">ImmoSpain · Administración</p>
                     <h1 style="margin:0;color:#ffffff;font-size:23px;line-height:1.3;">${escapeHtml(subject)}</h1>
                   </td></tr>
                   <tr><td style="padding:28px;">
-                    <p style="margin:0 0 5px;color:#2D1D17;font-size:16px;font-weight:700;">Se ha recibido una nueva solicitud.</p>
+                    <p style="margin:0 0 5px;color:#0B1D42;font-size:16px;font-weight:700;">Se ha recibido una nueva solicitud.</p>
                     <p style="margin:0 0 22px;color:#64748b;font-size:13px;line-height:1.5;">Recibido el ${escapeHtml(receivedAt)} · Información enviada desde el sitio.</p>
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #e8edf1;border-radius:10px;border-spacing:0;overflow:hidden;">
                       ${rows}
                     </table>
-                    <div style="margin-top:24px;padding:14px 16px;border-left:4px solid #FF430B;background:#FFF2EB;color:#5A4035;font-size:13px;line-height:1.55;">
+                    <div style="margin-top:24px;padding:14px 16px;border-left:4px solid #B57A0F;background:#FFF8E6;color:#453014;font-size:13px;line-height:1.55;">
                       Abra la administración para seguir esta solicitud.
                     </div>
                   </td></tr>

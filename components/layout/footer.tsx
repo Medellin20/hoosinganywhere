@@ -25,34 +25,34 @@ export async function Footer() {
   ]);
 
   return (
-    <footer className="border-t border-ink-200 bg-[#E3EBEF] text-ink-950">
+    <footer className="border-t border-canal-400/40 bg-ink-950 text-white">
       <div className="container-app grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <BrandLogo className="w-44" />
+            <BrandLogo full className="w-44" />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-800">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-100">
             Tu agencia de alquiler de apartamentos en España. Te acompañamos desde la búsqueda hasta la mudanza.
           </p>
           <div className="mt-5 flex items-center gap-3">
             <a
               href="#"
               aria-label="Facebook"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/5 text-ink-950 transition-colors hover:bg-ink-950/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-canal-200 transition-colors hover:bg-white/20"
             >
               <Facebook className="h-4 w-4" />
             </a>
             <a
               href="#"
               aria-label="Instagram"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/5 text-ink-950 transition-colors hover:bg-ink-950/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-canal-200 transition-colors hover:bg-white/20"
             >
               <Instagram className="h-4 w-4" />
             </a>
             <a
               href="#"
               aria-label="LinkedIn"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/5 text-ink-950 transition-colors hover:bg-ink-950/10"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-canal-200 transition-colors hover:bg-white/20"
             >
               <Linkedin className="h-4 w-4" />
             </a>
@@ -60,11 +60,11 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-eyebrow uppercase text-ink-700">Navegación</h3>
+          <h3 className="text-eyebrow uppercase text-canal-200">Navegación</h3>
           <ul className="mt-4 space-y-2.5">
             {COLUMN_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-sm text-ink-800 transition-colors hover:text-ink-950 hover:underline">
+                <Link href={link.href} className="text-sm text-ink-100 transition-colors hover:text-canal-200 hover:underline">
                   {link.label}
                 </Link>
               </li>
@@ -73,11 +73,11 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-eyebrow uppercase text-ink-700">Información legal</h3>
+          <h3 className="text-eyebrow uppercase text-canal-200">Información legal</h3>
           <ul className="mt-4 space-y-2.5">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-sm text-ink-800 transition-colors hover:text-ink-950 hover:underline">
+                <Link href={link.href} className="text-sm text-ink-100 transition-colors hover:text-canal-200 hover:underline">
                   {link.label}
                 </Link>
               </li>
@@ -86,12 +86,12 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-eyebrow uppercase text-ink-700">Contacto</h3>
+          <h3 className="text-eyebrow uppercase text-canal-200">Contacto</h3>
           <ul className="mt-4 space-y-3">
             <li>
               <a
                 href="mailto:contacts@realestatenl.agency"
-                className="flex min-w-0 items-center gap-2.5 break-all text-sm text-ink-800 transition-colors hover:text-ink-950 hover:underline"
+                className="flex min-w-0 items-center gap-2.5 break-all text-sm text-ink-100 transition-colors hover:text-canal-200 hover:underline"
               >
                 <Mail className="h-4 w-4 shrink-0" />
                 contacts@realestatenl.agency
@@ -100,7 +100,7 @@ export async function Footer() {
             <li>
               <a
                 href={`tel:${settings.footer_phone.replace(/[^\d+]/g, '')}`}
-                className="flex min-w-0 items-center gap-2.5 break-all text-sm text-ink-800 transition-colors hover:text-ink-950 hover:underline"
+                className="flex min-w-0 items-center gap-2.5 break-all text-sm text-ink-100 transition-colors hover:text-canal-200 hover:underline"
               >
                 <Phone className="h-4 w-4 shrink-0" />
                 {settings.footer_phone}
@@ -110,8 +110,8 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ink-200">
-        <div className="container-app flex flex-col items-center justify-between gap-3 py-5 text-xs text-ink-700 sm:flex-row">
+      <div className="border-t border-white/15">
+        <div className="container-app flex flex-col items-center justify-between gap-3 py-5 text-xs text-canal-200 sm:flex-row">
           <p>© {year} ImmoSpain. Todos los derechos reservados.</p>
           <p>Alquiler de apartamentos en España</p>
         </div>

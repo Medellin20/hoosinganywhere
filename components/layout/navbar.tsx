@@ -75,13 +75,13 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-300',
+        'brand-accent sticky top-0 z-50 w-full transition-all duration-300',
         scrolled
           ? 'bg-white/90 shadow-soft backdrop-blur-md'
           : 'bg-white/70 backdrop-blur-sm'
       )}
     >
-      <nav className="container-app flex h-16 items-center justify-between md:h-[4.5rem]">
+      <nav className="container-app flex h-[4.5rem] items-center justify-between sm:h-[5.5rem]">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <BrandLogo priority className="w-36 sm:w-44" />
         </Link>
